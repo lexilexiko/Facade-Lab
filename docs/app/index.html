@@ -275,10 +275,13 @@ body.has-imports .import-tool-grid{display:grid}
 .export-menu.open{display:flex}.export-menu button{height:32px;text-align:left;color:#26323a}
 
 .header-sep{width:1px;height:20px;background:var(--line);margin:0 4px;align-self:center}
+.real3d-bar{display:none;flex-direction:column;gap:5px;width:100%;font-size:12px;position:relative}.real3d-bar .r3-row{display:flex;flex-wrap:wrap;gap:5px 10px;align-items:center}.r3-lbl{font-size:11px;color:#5d584e;font-weight:600}.r3-seg{display:inline-flex;border:1px solid #8d887e;border-radius:8px;overflow:hidden}.r3-seg button{height:30px;padding:0 9px;font-size:12px;border:0;border-right:1px solid #cfc9bc;background:#f4f1ea;color:#26323a;cursor:pointer}.r3-seg button:last-child{border-right:0}.r3-seg button.on{background:#1f6b5c;color:#fff}.r3-btn{height:30px;padding:0 10px;font-size:12px;border:1px solid #8d887e;border-radius:8px;background:#f4f1ea;color:#26323a;cursor:pointer}.real3d-bar input[type=color]{width:34px;height:30px;padding:1px;border-radius:6px;border:1px solid #8d887e;background:#fff}.real3d-bar .sw{display:inline-flex;gap:3px;flex-wrap:wrap;max-width:300px}.real3d-bar .sw i{width:18px;height:18px;border-radius:50%;border:1px solid #6b665c;cursor:pointer;display:inline-block}.real3d-bar .sw i.on{outline:2px solid #1f6b5c;outline-offset:1px}.r3-colname{font-size:11px;color:#3a3833;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.r3-pal{position:absolute;left:0;bottom:calc(100% + 6px);width:min(430px,100%);background:#fbfaf6;border:1px solid #8d887e;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.28);padding:8px;z-index:50;display:flex;flex-direction:column;gap:6px}.r3-pal input[type=text]{height:32px;width:100%;box-sizing:border-box;font-size:13px}.r3-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:4px;max-height:210px;overflow:auto}.r3-it{display:flex;align-items:center;gap:5px;height:30px;padding:0 5px;border:1px solid #cfc9bc;border-radius:7px;background:#fff;font-size:11px;cursor:pointer;text-align:left;color:#26323a}.r3-it i{width:18px;height:18px;border-radius:4px;border:1px solid #6b665c;flex:none}
+body.view-3d .canvas-bottom>:not(#real3DBar){display:none!important}body.view-3d .real3d-bar{display:flex}
 .inline-3d{display:none;flex:1;min-height:0;flex-direction:column;background:#f1ede4}
 body.view-3d .inline-3d:not(.hidden){display:flex}
 body.view-3d #canvas{display:none}
-.inline-3d .real3d-head{padding:6px 12px}.inline-3d .real3d-head strong{display:none}.inline-3d canvas{display:block;flex:1;min-height:0;width:100%;background:linear-gradient(#f8f6ef,#e8e3d9);touch-action:none;cursor:grab}
+.inline-3d .real3d-head{padding:6px 12px}.inline-3d .real3d-head strong{display:none}.inline-3d canvas{display:block;flex:1;min-height:0;width:100%;background:var(--bg3d,linear-gradient(#f8f6ef,#e8e3d9));touch-action:none;cursor:grab}
 
 .app{column-gap:0!important}
 .app>.left-scroll{grid-column:1;margin-right:7px}.app>.center{grid-column:2;position:relative}.app>.right-scroll{grid-column:3;margin-left:7px}
@@ -627,7 +630,7 @@ html.demo .demo-off{opacity:.45;cursor:not-allowed}
     <section class="panel canvas-panel">
       <div id="canvas" class="canvas"><svg id="drawing" viewBox="0 0 800 800" role="img" aria-label="Чертёж фасада"></svg></div>
       <div id="real3DOverlay" class="inline-3d hidden"><div class="real3d-head"><div><strong id="real3DTitle">3D-модель обработки</strong><div id="real3DInfo">Поверхность построена по выбранным фрезам и глубинам.</div></div><div class="real3d-actions"><button id="real3DZoomOut" type="button" aria-label="Отдалить" title="Отдалить">−</button><button id="real3DZoomIn" type="button" aria-label="Приблизить" title="Приблизить">＋</button><button id="real3DPan" type="button" aria-pressed="false" title="Двигать деталь (или правая кнопка / Shift / два пальца)">✥</button><button id="real3DQuality" type="button" title="Качество 3D: быстро (грубее, не виснет) / высокое (мелкая сетка). Нажмите, чтобы переключить">Быстро</button><button id="real3DTop" type="button" title="Вид сверху">Сверху</button><button id="real3DDetail" type="button" title="Вся модель мелкой сеткой (хорошее качество)">Детально</button><button id="real3DHandleBtn" type="button" class="hidden" title="Сечение ручки: подрез под губой сверху не виден">Ручка</button><button id="real3DReset" type="button" title="Сбросить вид">Сброс</button></div></div><canvas id="real3DCanvas" aria-label="Вращаемая трёхмерная модель фрезерованного фасада"></canvas><div class="real3d-foot"><button id="real3DHelp" type="button" class="real3d-help" aria-expanded="false" title="Подсказка по управлению">?</button><span class="real3d-hint">Тяните — вращение · ✥ / правая кнопка / два пальца — двигать</span><span class="real3d-hint">Колесо или щипок — масштаб к курсору</span><span id="real3DStatus">Подготовка геометрии…</span></div></div>
-      <div class="canvas-bottom"><div class="sel-info" id="selInfo" aria-live="polite"></div><span class="bottom-tools"><div class="edit-actions" aria-label="Действия редактирования"><button id="undo" type="button" title="Отменить (Ctrl+Z)" aria-label="Назад">↶</button><button id="redo" type="button" title="Повторить (Ctrl+Y)" aria-label="Вперёд">↷</button><button id="toggleDock" type="button" title="Свернуть / развернуть панель инструментов" aria-label="Панель инструментов" aria-pressed="false">▼</button></div><button id="openStyles" type="button" title="Шаблоны фасадов, профилей и гребёнок">Стили</button><span id="validity" class="good" title="Проверка геометрии">● Проверка пройдена</span><span class="tool-options"><label id="toolValueLabel" for="toolValue">Значение, мм</label><input id="toolValue" type="number" min="0" step="0.5" value="10" title="Радиус скругления / размер фаски / расстояние смещения"><select id="archMode" class="hidden" title="Что вводится в поле: радиус дуги или высота арки над гранью"><option value="r">Радиус арки</option><option value="h">Высота арки</option><option value="off">Убрать арку (ровная грань)</option></select><span class="sub" id="toolHint">Выбор и выборка</span></span></span><span id="canvasHint">Выберите инструмент, чтобы добавить вектор</span><span class="zoom"><button class="icon-button" id="zoomOut" aria-label="Уменьшить">−</button><span id="zoomValue">100%</span><button class="icon-button" id="zoomIn" aria-label="Увеличить">＋</button><button class="icon-button" id="zoomReset" aria-label="Сбросить масштаб">⛶</button></span></div>
+      <div class="canvas-bottom"><div class="real3d-bar" id="real3DBar"><div class="r3-row"><span class="r3-lbl">Вид</span><span class="r3-seg" id="r3View"><button type="button" data-v="depth" title="Цветная карта глубины: голубой — мелко, красный — глубоко">Глубина</button><button type="button" data-v="mono" title="Свет и тень без цвета">Свет и тень</button><button type="button" data-v="paint" title="Покраска и лак: цвет, отделка, фактура">Покраска</button></span><span class="r3-lbl">Фон</span><span class="r3-seg" id="r3Bg"><button type="button" data-v="studio">Студия</button><button type="button" data-v="white">Белый</button><button type="button" data-v="grey">Серый</button><button type="button" data-v="dark">Тёмный</button><button type="button" data-v="room">Комната</button></span></div><div class="r3-row" id="r3PaintGrp"><span class="r3-lbl">Цвет</span><span class="sw" id="r3Sw"></span><button type="button" class="r3-btn" id="r3PalBtn" title="Палитры RAL Classic и NCS">RAL / NCS ▴</button><input id="r3ColorPick" type="color" title="Свой цвет"><span id="r3ColName" class="r3-colname"></span><span class="r3-lbl">Отделка</span><span class="r3-seg" id="r3Finish"><button type="button" data-v="primer" title="Грунт, без лака">Грунт</button><button type="button" data-v="matte" title="Матовый лак">Мат</button><button type="button" data-v="satin" title="Шёлк / полумат">Шёлк</button><button type="button" data-v="gloss" title="Глянцевый лак">Глянец</button><button type="button" data-v="mirror" title="Зеркальный глянец">Зеркало</button></span><span class="r3-lbl">Фактура</span><span class="r3-seg" id="r3Grain"><button type="button" data-v="none" title="Идеально гладкая">Гладко</button><button type="button" data-v="fine" title="Лёгкая шагрень, как у эмали">Шагрень</button><button type="button" data-v="coarse" title="Крупная шагрень">Крупная</button></span></div><div id="r3Pal" class="r3-pal" style="display:none"><div class="r3-seg" id="r3PalTabs"><button type="button" data-t="ral" class="on">RAL Classic</button><button type="button" data-t="ncs">NCS</button></div><div id="r3PalRal"><input id="r3RalQ" type="text" placeholder="Код или название: 9010, 7016, grey…" autocomplete="off"><div id="r3RalList" class="r3-list"></div></div><div id="r3PalNcs" style="display:none"><div style="display:flex;gap:6px"><input id="r3NcsQ" type="text" placeholder="Например S 2030-Y90R" autocomplete="off"><button type="button" class="r3-btn" id="r3NcsGo">Применить</button></div><div id="r3NcsChips" class="r3-list"></div><div class="hint-small" id="r3NcsInfo">Введите код NCS: S 1500-N, S 0502-Y, S 2030-Y90R. Цвет на экране — приближение по формуле, не по эталонному атласу.</div></div></div></div><div class="sel-info" id="selInfo" aria-live="polite"></div><span class="bottom-tools"><div class="edit-actions" aria-label="Действия редактирования"><button id="undo" type="button" title="Отменить (Ctrl+Z)" aria-label="Назад">↶</button><button id="redo" type="button" title="Повторить (Ctrl+Y)" aria-label="Вперёд">↷</button><button id="toggleDock" type="button" title="Свернуть / развернуть панель инструментов" aria-label="Панель инструментов" aria-pressed="false">▼</button></div><button id="openStyles" type="button" title="Шаблоны фасадов, профилей и гребёнок">Стили</button><span id="validity" class="good" title="Проверка геометрии">● Проверка пройдена</span><span class="tool-options"><label id="toolValueLabel" for="toolValue">Значение, мм</label><input id="toolValue" type="number" min="0" step="0.5" value="10" title="Радиус скругления / размер фаски / расстояние смещения"><select id="archMode" class="hidden" title="Что вводится в поле: радиус дуги или высота арки над гранью"><option value="r">Радиус арки</option><option value="h">Высота арки</option><option value="off">Убрать арку (ровная грань)</option></select><span class="sub" id="toolHint">Выбор и выборка</span></span></span><span id="canvasHint">Выберите инструмент, чтобы добавить вектор</span><span class="zoom"><button class="icon-button" id="zoomOut" aria-label="Уменьшить">−</button><span id="zoomValue">100%</span><button class="icon-button" id="zoomIn" aria-label="Увеличить">＋</button><button class="icon-button" id="zoomReset" aria-label="Сбросить масштаб">⛶</button></span></div>
     </section>
     <section class="panel dock" aria-label="Данные чертежа и инструменты">
       <div class="canvas-heading dock-head"><div><strong id="viewTitle">Чертёж фасада</strong><div class="sub" id="viewSubtitle">Размеры в мм · векторы готовы к проверке</div></div><div class="canvas-heading-actions"><div class="stats"><span id="dimensions">596 × 716 мм</span><span id="vectorCount">Контуров: 2</span></div></div></div>
@@ -637,6 +640,7 @@ html.demo .demo-off{opacity:.45;cursor:not-allowed}
       <button class="manual-tool" type="button" id="rulerClear" title="Убрать все замеры с чертежа" aria-label="Убрать замеры"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l20 20M26 6 6 26"/></svg><span>Замеры</span></button>
       <button class="manual-tool active" type="button" id="combDimsToggle" title="Показывать ширину плоскостей и ступенек между резами гребёнки (снизу / справа)" aria-label="Шаги гребёнки"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16h24M4 10v12M28 10v12M12 12v8M20 12v8"/></svg><span>Шаги</span></button>
       <button class="manual-tool" type="button" id="impostToolBtn" title="Импосты: сплошные части без узора (гребёнка → импост → гребёнка; полосы-разделители фасада и витрины)" aria-label="Импосты"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="6" width="22" height="20" rx="2"/><path d="M5 13h22M5 19h22" stroke-dasharray="3 2"/></svg><span>Импост</span></button>
+      <button class="manual-tool facade-tool" type="button" id="textureToolBtn" title="Текстура: повторяющийся узор (сфера, конус, пирамида, плетение…) по всей поверхности или внутри контура. Видна в 3D и в карте высот" aria-label="Текстура"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="3.5"/><circle cx="23" cy="9" r="3.5"/><circle cx="16" cy="19" r="3.5"/><circle cx="9" cy="27" r="3.5"/><circle cx="23" cy="27" r="3.5"/></svg><span>Текстура</span></button>
             <button class="manual-tool facade-tool" type="button" data-tool="fillet" title="Скруглить один угол: укажите значение радиуса и щёлкните рядом с углом вектора" aria-label="Скруглить угол"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 26V12Q6 6 12 6h14"/><path d="M6 26h20" stroke-dasharray="2 3"/></svg><span>Скруглить угол</span></button>
       <button class="manual-tool facade-tool" type="button" data-tool="chamfer" title="Срезать один угол фаской: укажите размер фаски и щёлкните рядом с углом вектора" aria-label="Фаска угла"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 26V14l8-8h12"/><path d="M6 26h20" stroke-dasharray="2 3"/></svg><span>Фаска угла</span></button>
       <button class="manual-tool facade-tool" type="button" data-tool="offset" title="Создать вектор со смещением: щёлкните внутри вектора — смещение внутрь, снаружи — наружу" aria-label="Смещение"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8h22v18H5Z"/><path d="M11 13h10v8H11Z"/></svg><span>Смещение</span></button>
@@ -995,7 +999,7 @@ html.demo .demo-off{opacity:.45;cursor:not-allowed}
   <div class="import-row"><span class="grp">Выровнять</span><button type="button" data-imp-align="cx">По центру ↔</button><button type="button" data-imp-align="cy">По центру ↕</button><button type="button" data-imp-align="c">В центр</button><button type="button" data-imp-align="l">Влево</button><button type="button" data-imp-align="r">Вправо</button><button type="button" data-imp-align="t">Вверх</button><button type="button" data-imp-align="b">Вниз</button></div>
   <div class="import-row"><span class="grp">Массив</span><label>Кол-во <input id="impCount" type="number" min="2" max="200" step="1" value="3"></label><label>Шаг X <input id="impStepX" type="number" step="1" value="50"></label><label>Шаг Y <input id="impStepY" type="number" step="1" value="0"></label><button type="button" id="impArray">Создать копии</button><span class="sub" style="color:#6c6a62">Мышью: выберите «Выбор» и тяните вектор по макету</span></div>
 </div>
-<footer><span>●</span><span class="footer-status" id="footerStatus">Готово к работе</span><span class="footer-spacer"></span><button type="button" data-view="nest" id="navNest" title="Карта листа: раскрой деталей">🗺<span class="hm"> Карта листа</span></button><button id="openHelp" type="button" title="Инструкция к программе, кнопки ArtCAM для начинающих">❓<span class="hm"> Инструкция</span></button><button id="openCutterGuide" type="button" title="Справочник по фрезам: виды, выбор, измерение, износ">📖<span class="hm"> Справочник фрез</span></button><button id="checkGeometry" title="Проверить геометрию">✓<span class="hm"> Проверить</span></button><span class="menu-wrap"><button id="exportMenuButton" type="button" aria-haspopup="true" aria-expanded="false" title="Другие форматы экспорта">⇩<span class="hm"> Форматы</span> ▾</button><span id="exportMenu" class="export-menu" role="menu"><button id="exportDocument" type="button" title="Скачать PDF-файл: вид сверху, разрез и спецификация для ArtCAM">▤ PDF</button><button id="exportPresentation" type="button" title="Красивая презентация для заказчика: обложка, вид с размерами, разрезы А–А и Б–Б, ручка">🎞 Презентация</button><button id="exportCuttingPanel">▤ Карта DXF</button><button id="export3dZip" type="button" title="ZIP с 3D-моделью обработки: OBJ (Y вверх), STL (Z вверх), GLB; миллиметры. Детализация как в окне 3D">⬡ 3D-архив</button><button id="exportArtcam" type="button" title="ZIP с папками: «Форматы» (DXF со слоями по операциям, SVG), «Документы» (PDF, таблицы операций, файл фасада для «Стилей»), «3D» (OBJ, STL, GLB)">⇩ Пакет ArtCAM</button></span></span><button class="footer-primary" id="exportFooter">⇩ Экспорт DXF</button><button class="footer-primary" id="exportFile" type="button" title="Экспорт чертежа в SVG">⇩ SVG</button></footer>
+<footer><span>●</span><span class="footer-status" id="footerStatus">Готово к работе</span><span class="footer-spacer"></span><button type="button" data-view="nest" id="navNest" title="Карта листа: раскрой деталей">🗺<span class="hm"> Карта листа</span></button><button id="openHelp" type="button" title="Инструкция к программе, кнопки ArtCAM для начинающих">❓<span class="hm"> Инструкция</span></button><button id="openCutterGuide" type="button" title="Справочник по фрезам: виды, выбор, измерение, износ">📖<span class="hm"> Справочник фрез</span></button><button id="checkGeometry" title="Проверить геометрию">✓<span class="hm"> Проверить</span></button><span class="menu-wrap"><button id="exportMenuButton" type="button" aria-haspopup="true" aria-expanded="false" title="Другие форматы экспорта">⇩<span class="hm"> Форматы</span> ▾</button><span id="exportMenu" class="export-menu" role="menu"><button id="exportDocument" type="button" title="Скачать PDF-файл: вид сверху, разрез и спецификация для ArtCAM">▤ PDF</button><button id="exportPresentation" type="button" title="Красивая презентация для заказчика: обложка, вид с размерами, разрезы А–А и Б–Б, ручка">🎞 Презентация</button><button id="exportCuttingPanel">▤ Карта DXF</button><span class="hm-row" style="display:flex;gap:6px;align-items:center"><button id="exportHeightmap" type="button" title="ZIP с картой высот PNG (16 бит, белый — верх, чёрный — насквозь) и текстом с размерами. Для рельефа в АртКАМ и т.п. Выберите шаг справа: меньше шаг — точнее и тяжелее файл">▦ Карта высот</button><select id="hmStep" title="Шаг пикселя, мм"><option value="0.5">0,5 мм</option><option value="0.25" selected>0,25 мм</option><option value="0.2">0,2 мм</option><option value="0.1">0,1 мм</option></select></span><button id="export3dZip" type="button" title="ZIP с 3D-моделью обработки: OBJ (Y вверх), STL (Z вверх), GLB; миллиметры. Детализация как в окне 3D">⬡ 3D-архив</button><button id="exportArtcam" type="button" title="ZIP с папками: «Форматы» (DXF со слоями по операциям, SVG), «Документы» (PDF, таблицы операций, файл фасада для «Стилей»), «3D» (OBJ, STL, GLB)">⇩ Пакет ArtCAM</button></span></span><button class="footer-primary" id="exportFooter">⇩ Экспорт DXF</button><button class="footer-primary" id="exportFile" type="button" title="Экспорт чертежа в SVG">⇩ SVG</button></footer>
 <section id="printDocument" class="print-document" aria-hidden="true"></section>
 <input id="projectPicker" type="file" accept=".flproj,.json,.stl,.obj,application/json,application/octet-stream">
 <input id="vectorPicker" type="file" accept=".svg,.dxf,.dwg,image/svg+xml,application/dxf"><input id="artProjectPicker" type="file" accept=".art" hidden>
@@ -1114,7 +1118,7 @@ html.demo .demo-off{opacity:.45;cursor:not-allowed}
 <div class="sd-pane"><div id="sdActBar" class="sd-actbar hidden"></div>
 <div class="sd-box" data-sdsec="size"><h3>Размеры разреза</h3><div class="sd-row"><label>До филёнки, мм<input id="sdL" type="text" inputmode="decimal" autocomplete="off" inputmode="decimal" value="40"></label><label>Толщина, мм<input id="sdT" type="text" inputmode="decimal" autocomplete="off" inputmode="decimal" value="19"></label><label>Шаг<select id="sdGrid"><option value="0.1">0,1 мм</option><option value="0.5">0,5 мм</option><option value="1" selected>1 мм</option><option value="2">2 мм</option><option value="5">5 мм</option></select></label><label style="flex-direction:row;align-items:center;gap:6px"><input id="sdMagnet" type="checkbox" checked style="width:auto">Магнит</label></div><div id="sdLegend" style="font-size:12px;margin:4px 0;display:flex;gap:10px;flex-wrap:wrap"><span><b style="color:#c0392b">━</b> 10 мм</span><span><b style="color:#1f77b4">━</b> 5 мм</span><span><b style="color:#9a937f">━</b> 1 мм / 0,5 мм</span><span>Сетка не мельче 0,5 мм; магнит притягивает к выбранному шагу</span></div>
 <p class="sub">Слева — край фасада, справа синяя пунктирная линия — конец профиля и начало филёнки. Колесо мыши или щипок — масштаб, перетаскивание пустого места — сдвиг.</p></div>
-<div class="sd-box sd-apply-only"><label class="sd-chk sdSymWrap" style="display:none;gap:8px;align-items:center;margin:6px 0;font-size:13px"><input type="checkbox" class="sdSymCb" checked style="width:20px;height:20px;flex:none;margin:0"> Симметрично: сразу ставить зеркально с другой стороны (зеркальная сторона показана блёклым цветом)</label><div class="sdRoughWrap" style="display:none;margin:6px 0;font-size:13px"><label class="sd-chk" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="sdRoughOn" style="width:20px;height:20px;flex:none;margin:0"> Черновая фреза: пройтись выборкой перед фрезами (меньше резать профильными)</label><div class="sd-row" id="sdRoughRow" style="display:none"><label>Проходов<input id="sdRoughN" type="text" inputmode="decimal" autocomplete="off" value="10"></label><label>Шаг, мм<input id="sdRoughStep" type="text" inputmode="decimal" autocomplete="off" value="2"></label><label>Отступ от начала фрез, мм<input id="sdRoughGap" type="text" inputmode="decimal" autocomplete="off" value="2"></label><label>Фреза Ø, мм<input id="sdRoughDia" type="text" inputmode="decimal" autocomplete="off" value="6"></label><label>Глубина, мм (0 = как у самой глубокой)<input id="sdRoughDepth" type="text" inputmode="decimal" autocomplete="off" value="0"></label></div></div><div class="sd-tools"><button type="button" id="sdApplyCur" class="primary">✔ Применить к текущему изделию</button></div></div>
+<div class="sd-box sd-apply-only"><label class="sd-chk sdSymWrap" style="display:none;gap:8px;align-items:center;margin:6px 0;font-size:13px"><input type="checkbox" class="sdSymCb" checked style="width:20px;height:20px;flex:none;margin:0"> Симметрично: сразу ставить зеркально с другой стороны (зеркальная сторона показана блёклым цветом)</label><div class="sdRoughWrap" style="display:none;margin:6px 0;font-size:13px"><label class="sd-chk" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="sdRoughOn" style="width:20px;height:20px;flex:none;margin:0"> Черновая фреза: одна плоская проходит над всеми фрезами перед ними (профильные режут меньше)</label><div class="sd-row" id="sdRoughRow" style="display:none"><label>Плоская фреза Ø, мм<input id="sdRoughDia" type="text" inputmode="decimal" autocomplete="off" value="10"></label><label>Не дорезать до глубины, мм<input id="sdRoughLeave" type="text" inputmode="decimal" autocomplete="off" value="2"></label><label>Проходов по глубине<input id="sdRoughN" type="text" inputmode="decimal" autocomplete="off" value="1"></label></div><label class="sd-chk" style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="sdBatchOn" style="width:20px;height:20px;flex:none;margin:0"> Пачка: при выгрузке DXF/SVG собрать несколько одинаковых молдингов в один шаблон (в 3D и виде остаётся один)</label><div class="sd-row" id="sdBatchRow" style="display:none"><label>Сколько штук<input id="sdBatchN" type="text" inputmode="decimal" autocomplete="off" value="10"></label><label style="grid-column:1/-1">Фреза выреза<select id="sdBatchCutter"></select></label><label>Ø фрезы выреза, мм<input id="sdBatchDia" type="text" inputmode="decimal" autocomplete="off" value="6"></label><label>Запас до фрез, мм<input id="sdBatchClear" type="text" inputmode="decimal" autocomplete="off" value="2"></label><div id="sdBatchInfo" class="sd-selhint" style="grid-column:1/-1"></div></div></div><div class="sd-tools"><button type="button" id="sdApplyCur" class="primary">✔ Применить к текущему изделию</button></div></div>
 <div class="sd-box" data-sdsec="blocks" id="sdSelBox"></div>
 <div class="sd-box" data-sdsec="blocks"><h3>Фрезы — нажмите, блок встанет на чертёж</h3><div id="sdPalette" class="sd-palette"></div>
 <div class="sd-row"><label>Ширина для прямой / радиусной / V, мм<input id="sdWidth" type="text" inputmode="decimal" autocomplete="off" inputmode="decimal" value="6"></label><label>Глубина, мм<input id="sdDepth" type="text" inputmode="decimal" autocomplete="off" inputmode="decimal" value="3"></label></div>
@@ -1158,6 +1162,33 @@ html.demo .demo-off{opacity:.45;cursor:not-allowed}
           <div class="hint-small" id="impostInfo">Импост задаётся центром и шириной (горизонтальный — от низа детали, вертикальный — от левого края). «Собрать по частям» повторяет ваши контуры и выборки в каждой части между импостами (как два фасада, склеенных вместе); импост остаётся сплошным. «Вернуть целый» отменяет это.</div>
         </div>
         
+</div>
+<div id="texturePanel" class="hidden" role="dialog" aria-label="Текстура" style="position:fixed;right:16px;bottom:74px;width:min(420px,calc(100vw - 32px));max-height:72vh;overflow:auto;z-index:900;background:#f7f3ea;border:1px solid #b9ae98;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.28);padding:12px 14px">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px"><strong>Текстура</strong><button type="button" class="generate-style" id="textureClose" style="max-width:44px" title="Закрыть">×</button></div>
+  <div class="fields" style="margin-bottom:6px"><label class="field" style="flex:2"><span>Слой (фреза)</span><select id="txLayer"></select></label><button type="button" class="generate-style" id="txAdd" title="Добавить ещё одну фрезу / узор поверх">+ Слой</button><button type="button" class="generate-style" id="txDel" title="Удалить выбранный слой">Удалить</button></div><label style="display:flex;gap:8px;align-items:center;margin-bottom:8px"><input id="txOn" type="checkbox" style="width:20px;height:20px;flex:none;margin:0"><b>Слой включён</b></label>
+  <div id="txBody" class="hidden">
+    <label class="field"><span>Область</span><select id="txArea"></select></label>
+    <label class="field"><span>Фреза (из каталога)</span><select id="txCutter"></select></label>
+    <label class="field" id="txShapeF"><span>Форма узора (если фреза не выбрана)</span><select id="txShape"></select></label>
+    <div class="fields">
+      <label class="field"><span id="txSizeLbl">Размер, мм</span><input id="txSize" type="text" inputmode="decimal" autocomplete="off"></label>
+      <label class="field"><span>Глубина (Z), мм</span><input id="txDepth" type="text" inputmode="decimal" autocomplete="off"></label>
+    </div>
+    <div class="fields" id="txShapeRow">
+      <label class="field" id="txHorizF"><span>Ширина эллипса, % размера</span><input id="txHoriz" type="text" inputmode="decimal" autocomplete="off"></label>
+      <label class="field" id="txTipF"><span>Радиус вершины, %</span><input id="txTip" type="text" inputmode="decimal" autocomplete="off"></label>
+      <label class="field" id="txTruncF"><span>Усечение, %</span><input id="txTrunc" type="text" inputmode="decimal" autocomplete="off"></label>
+      <label class="field" id="txBarF"><span>Ширина полосы, % шага</span><input id="txBar" type="text" inputmode="decimal" autocomplete="off"></label>
+    </div>
+    <div class="fields">
+      <label class="field"><span>Шаг по X, % размера</span><input id="txXr" type="text" inputmode="decimal" autocomplete="off"></label>
+      <label class="field"><span>Шаг по Y, % размера</span><input id="txYr" type="text" inputmode="decimal" autocomplete="off"></label>
+      <label class="field"><span>Сдвиг рядов, % шага X</span><input id="txShift" type="text" inputmode="decimal" autocomplete="off"></label>
+      <label class="field"><span>Сгладить края, мм</span><input id="txBlend" type="text" inputmode="decimal" autocomplete="off"></label>
+    </div>
+    <label class="field"><span>Режим</span><select id="txMode"><option value="cut">Вычесть: углубления (фреза идёт вглубь)</option><option value="add">Добавить: выступы на фоне, срезанном на глубину</option></select></label>
+    <div class="hint-small">По мотивам «Текстурирования рельефа» АртКАМ. Узор виден в 3D и входит в «Карту высот». В DXF/SVG и траектории он не попадает — это рельеф для передачи в АртКАМ.</div>
+  </div>
 </div>
 <div id="vitDlgOverlay" class="modal-overlay hidden"><section class="modal-card" style="max-width:640px;max-height:92%;overflow-y:auto" role="dialog" aria-modal="true" aria-labelledby="vdTitle"><button class="modal-close" id="vdClose" aria-label="Закрыть">×</button><h2 id="vdTitle">Витрина — расчёт четверти</h2>
 
@@ -2393,11 +2424,13 @@ html.demo .demo-off{opacity:.45;cursor:not-allowed}
   }
   function bandSpan(band) {
     const L=state.profileAxis==='vertical'?state.height:state.width,a=Math.max(0,Number(band.startMargin)||0),b=Math.max(0,Number(band.endMargin)||0);
+    if(band.cross){const A=state.profileAxis==='vertical'?state.width:state.height,e=Math.max(0,Number(band.extend)||0);return[-e,A+e];}
     const ex=Math.max(0,Number(band.extend)||0);
     return [a-ex,Math.max(a+.1,L-b)+ex];
   }
   function bandPathD(band,across) {
     const vertical=state.profileAxis==='vertical',c=bandCoord(band,across),[a,b]=bandSpan(band);
+    if(band.cross)return vertical?`M ${a} ${c} H ${b}`:`M ${c} ${a} V ${b}`;
     return vertical?`M ${c} ${a} V ${b}`:`M ${a} ${c} H ${b}`;
   }
   function bandPassExtra(band) {return{stepdown:Math.max(0,Number(band.stepdown)||0),feed:band.feed==='conventional'?'conventional':'climb'};}
@@ -2473,7 +2506,7 @@ html.demo .demo-off{opacity:.45;cursor:not-allowed}
   }
   function impostParts(){
     const W=Number(state.width),H=Number(state.height),cut=(axis,len)=>{
-      const bands=(state.imposts||[]).filter(im=>im.axis===axis&&im.width>0).map(im=>[Math.max(0,im.pos),Math.min(len,im.pos+im.width)]).sort((a,b)=>a[0]-b[0]);
+      const bands=(state.imposts||[]).filter(im=>im.axis===axis&&im.width>=0).map(im=>[Math.max(0,im.pos),Math.min(len,im.pos+im.width)]).sort((a,b)=>a[0]-b[0]);
       const segs=[];let at=0;bands.forEach(([a,b])=>{if(a-at>.01)segs.push([at,a]);at=Math.max(at,b);});if(len-at>.01)segs.push([at,len]);return segs;};
     const roots=state.contours.filter(c=>c.parentId===0&&!c.partBox&&c.direction!=='out'&&Number(c.offset)>0),F=state.impostMode==='band'||!roots.length?0:Math.min(...roots.map(c=>Number(c.offset)));
     const E=state.impostMode==='band'?0:F/2,widen=(segs,len)=>segs.map(([a,b])=>[a>0.01?Math.max(0,a-E):a,b<len-0.01?Math.min(len,b+E):b]);
@@ -2486,7 +2519,7 @@ html.demo .demo-off{opacity:.45;cursor:not-allowed}
     if(state.objectType!=='facade'){return;}
     if(state.preImpost){$('footerStatus').textContent='Фасад уже собран по частям. Сначала нажмите «Вернуть целый».';return;}
     const {parts,W,H,F}=impostParts();
-    if(!(state.imposts||[]).some(im=>im.width>0)){$('footerStatus').textContent='Добавьте хотя бы один импост.';return;}
+    if(!(state.imposts||[]).some(im=>im.width>=0)){$('footerStatus').textContent='Добавьте хотя бы один импост.';return;}
     if(parts.length<2){$('footerStatus').textContent='Импосты не делят фасад на части — проверьте положение и ширину.';return;}
     const roots=state.contours.filter(c=>c.parentId===0);
     if(!roots.length){$('footerStatus').textContent='Нет контуров для повтора по частям: сначала добавьте рамку/контуры.';return;}
@@ -2557,7 +2590,7 @@ html.demo .demo-off{opacity:.45;cursor:not-allowed}
     const issues=[];
     if(state.objectType==='facade'&&Array.isArray(state.imposts)){state.imposts.forEach((im,i)=>{
       const len=im.axis==='h'?state.height:state.width;
-      if(!(im.width>0))issues.push(`Импост ${i+1}: ширина должна быть больше нуля.`);
+      if(!(im.width>=0))issues.push(`Импост ${i+1}: ширина не может быть отрицательной.`);
       else if(im.pos+im.width>len+1e-6)issues.push(`Импост ${i+1} выходит за размер изделия (${Math.round((im.pos+im.width)*100)/100} из ${len} мм).`);
       else state.contours.forEach(c=>{if(c.partBox)return;try{const bb=getContourBounds(c.id);if(!bb)return;const a=im.axis==='h'?bb.y:bb.x,b2=a+(im.axis==='h'?bb.height:bb.width);
         if(b2>im.pos+1e-6&&a<im.pos+im.width-1e-6)issues.push(`Контур «${c.name||c.id}» заходит на импост ${i+1} (${Math.round(im.pos*100)/100}–${Math.round((im.pos+im.width)*100)/100} мм).`);}catch(e){}});
@@ -3248,7 +3281,7 @@ html.demo .demo-off{opacity:.45;cursor:not-allowed}
       const groove=formGrooveMarkup(path,r.cutter,r.diameter,r.depth,scale)||`<path d="${path}" fill="none" data-role="swath" stroke="#77736b" stroke-width="${Math.max(1,Math.min(16,r.diameter*scale))}" stroke-opacity="${Math.min(.34,.14+r.depth/Math.max(state.thickness,1)*.2)}" stroke-linecap="round"/>`;
       return `<g data-rust="1">${groove}<path data-role="vec" d="${path}" fill="none" stroke="#625f57" stroke-opacity=".75" stroke-width="1.3" stroke-dasharray="5 1 1 1" vector-effect="non-scaling-stroke"><title>Руст · ${esc(cutterLabel(r.cutter))} · Ø ${r.diameter} мм · глубина ${r.depth} мм</title></path></g>`;
     }).join('');
-    const impostBands=state.objectType==='facade'?(state.imposts||[]).filter(im=>im.width>0).map(im=>{const h=im.axis==='h',a=im.pos*scale,t=im.width*scale;
+    const impostBands=state.objectType==='facade'?(state.imposts||[]).filter(im=>im.width>=0).map(im=>{const h=im.axis==='h',a=im.pos*scale,t=Math.max(.5,im.width*scale);
       return `<g data-role="impost" pointer-events="none"><rect x="${h?x:x+a}" y="${h?y+a:y}" width="${h?dw:t}" height="${h?t:dh}" fill="#6a4c93" fill-opacity=".10" stroke="#6a4c93" stroke-width="1" stroke-dasharray="6 3" vector-effect="non-scaling-stroke"/><text x="${h?x+dw/2:x+a+t/2}" y="${h?y+a+t/2+4:y+dh/2}" text-anchor="middle" font-size="12" font-weight="700" fill="#6a4c93" ${h?'':`transform="rotate(-90 ${x+a+t/2} ${y+dh/2})"`}>ИМПОСТ ${Math.round(im.width*100)/100}</text></g>`;}).join(''):'';
     const extra=impostBands+rustMarkup+state.customVectors.map((vector,index)=>`<g data-vector="${index}"><path data-role="vecg" d="${customVectorSvgPath(vector)}" fill="none" stroke="#625f57" stroke-opacity=".3" stroke-width="1.2" stroke-dasharray="5 1 1 1" transform="translate(.7 -.7)" vector-effect="non-scaling-stroke"/><path data-role="vec" d="${customVectorSvgPath(vector)}" fill="none" stroke="${index===state.selectedVector?'#a45f40':'#625f57'}" stroke-opacity="${index===state.selectedVector?'.95':'.68'}" stroke-width="${index===state.selectedVector?1.9:1.35}" stroke-dasharray="5 1 1 1" vector-effect="non-scaling-stroke"/></g>`).join('');
     const imported=importedMarkup(x,y,scale,W,H);
@@ -4558,7 +4591,7 @@ html.demo .demo-off{opacity:.45;cursor:not-allowed}
   // ===== Чертёж в разрезе: профиль кромки собирается из блоков-фрез (как «лего») =====
   function bindSectionDraw() {
     const KEY='fasadlab-secdraw';
-    let D={rough:{on:false,count:10,step:2,gap:2,dia:6,depth:0},mirror:false,L:40,T:19,grid:1,blocks:[],line:[],raw:null,flip:false,shift:0,scale:1,nid:1,fw:596,fh:716,pw:0,pl:1000,fl:716,fd:'v',ruler:6,rulerOn:false};
+    let D={rough:{on:false,dia:10,leave:2,n:1},batch:{on:false,n:10,cutter:'flat',dia:6,clear:2},mirror:false,L:40,T:19,grid:1,blocks:[],line:[],raw:null,flip:false,shift:0,scale:1,nid:1,fw:596,fh:716,pw:0,pl:1000,fl:716,fd:'v',ruler:6,rulerOn:false};
     try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved&&Array.isArray(saved.blocks)&&Array.isArray(saved.line))D={...D,...saved};}catch(e){}
     let measTouch=false,measRulerWas=null,tool='move',meas=[],measPend=null,measHover=null,arcTmp=[],sel=0,geo=null,view={k:1,vx:0,vy:0},snapGuide=null,gesture=null,pinch=null;const ptr=new Map();
     const fmt=v=>Math.round(v*100)/100,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -5237,7 +5270,7 @@ html.demo .demo-off{opacity:.45;cursor:not-allowed}
       if(state.objectType!=='facade')throw new Error('Текущее изделие — не фасад. Нажмите «Создать фасад».');
       snapshot();state.sdL=D.L;
       const notes=[];
-      const hadImpost=(state.imposts||[]).some(im=>im.width>0);if(state.preImpost)impostUnsplit(true);
+      const hadImpost=(state.imposts||[]).some(im=>im.width>=0);if(state.preImpost)impostUnsplit(true);
       if(Math.abs(Number(state.thickness)-T)>.01){state.thickness=T;notes.push(`толщина заготовки теперь ${T} мм`);}
       if(clear){state.contours=[];state.pockets=[];}
       else if(replace){const gone=new Set(state.contours.filter(isEd).map(c=>c.id));
@@ -5315,27 +5348,45 @@ html.demo .demo-off{opacity:.45;cursor:not-allowed}
       normalizeOuterCutter();syncInputs();renderTemplateButtons();drawView();persistActiveDesign();
       return `Создан свободный фасад ${fmt(W)} × ${fmt(H)} мм: ${blocks.length} ${vertical?'вертикальных':'горизонтальных'} полос на всю длину, фреза центром по линии. Каждая полоса — обычный вектор.`;
     }
-    const roughCfg=()=>{const r=D.rough||{};return{on:!!r.on,count:clamp(Math.round(Number(r.count)||0),1,60),step:clamp(Number(r.step)||2,.1,50),gap:Math.max(0,Number(r.gap)||0),dia:clamp(Number(r.dia)||6,1,40),depth:Math.max(0,Number(r.depth)||0)};};
-    // черновые проходы: плоская фреза, N параллельных проходов с шагом; первый начинается через «отступ» внутрь от начала самой первой фрезы
+    const roughCfg=()=>{const r=D.rough||{};return{on:!!r.on,dia:clamp(Number(r.dia)||10,1,60),leave:clamp(Number(r.leave)==null||isNaN(Number(r.leave))?2:Number(r.leave),0,50),n:clamp(Math.round(Number(r.n)||1),1,5)};};
+    // черновая: ОДНА плоская фреза проходит над всеми профильными (по всей их ширине от первой до последней) на глубину «самая глубокая − оставить»
     function roughPasses(){
       const r=roughCfg();if(!r.on||!isMold()||!D.blocks.length)return [];
-      const left=D.blocks.reduce((m,b)=>Math.min(m,b.center-b.width/2),Infinity),deep=Math.min(D.T,D.blocks.reduce((m,b)=>Math.max(m,b.depth),0)),depth=Math.min(D.T,r.depth>0?r.depth:deep);
-      if(!(depth>0))return [];
-      return Array.from({length:r.count},(_,i)=>({center:fmt(left+r.gap+r.dia/2+i*r.step),width:r.dia,depth}));
+      const left=D.blocks.reduce((m,b)=>Math.min(m,b.center-b.width/2),Infinity),right=D.blocks.reduce((m,b)=>Math.max(m,b.center+b.width/2),-Infinity);
+      const depth=fmt(Math.min(D.T,D.blocks.reduce((m,b)=>Math.max(m,b.depth),0))-r.leave);if(!(depth>=.2))return [];
+      const lo=left+r.dia/2,hi=right-r.dia/2,out=[];
+      if(hi-lo<.01)out.push({center:fmt((left+right)/2),width:r.dia,depth});
+      else{const n=Math.ceil((hi-lo)/(r.dia*.8))+1;for(let i=0;i<n;i++)out.push({center:fmt(lo+(hi-lo)*i/(n-1)),width:r.dia,depth});}
+      return out;
+    }
+    const batchCfg=()=>{const b=D.batch||{};return{on:!!b.on,n:clamp(Math.round(Number(b.n)||1),1,200),cutter:b.cutter||'flat',dia:clamp(Number(b.dia)||6,.5,60),clear:clamp(b.clear===undefined||b.clear===''||isNaN(Number(b.clear))?2:Number(b.clear),0,50)};};
+    function batchInfo(){const b=batchCfg();if(!b.on)return '';const pl=exportBatchPlan(b);if(!pl)return b.n>1?'Сначала нажмите «Применить к текущему изделию».':'Одна штука — выгрузка как обычно.';
+      return `Шаг между молдингами ${fmt(pl.pitch)} мм (зазор ${fmt(pl.gap)} мм: вылет фрез за края ${fmt(pl.overL+pl.overR)} + Ø выреза ${fmt(b.dia)} + запас 2×${fmt(b.clear)}). Поперечный вырез по торцам вплотную к краю молдинга, а векторы фрез выходят за торец на 5 мм — следы входа/выхода остаются на отходе. Лист в файле: ${fmt(pl.sheetAcross)} × ${fmt(pl.sheetLen)} мм.`;}
+    function readBatch(){
+      const g=id=>$(id)?$(id).value.replace(',','.'):'';
+      D.batch={on:!!($('sdBatchOn')&&$('sdBatchOn').checked),n:Number(g('sdBatchN')),cutter:$('sdBatchCutter')?$('sdBatchCutter').value:'flat',dia:Number(g('sdBatchDia')),clear:g('sdBatchClear')===''?2:Number(g('sdBatchClear'))};
+      if(isMold()&&state.objectType==='profile'){state.batch={...batchCfg()};try{persistActiveDesign();}catch(e){}}
+    }
+    function syncBatchUi(){
+      const b=D.batch||{};if(!$('sdBatchOn'))return;
+      if(!$('sdBatchCutter').options.length)$('sdBatchCutter').innerHTML=cutterOptions();
+      $('sdBatchOn').checked=!!b.on;$('sdBatchRow').style.display=b.on?'':'none';
+      if(!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#sdBatchRow'))){$('sdBatchN').value=b.n;$('sdBatchDia').value=b.dia;$('sdBatchClear').value=b.clear===undefined?2:b.clear;try{$('sdBatchCutter').value=b.cutter;}catch(e){}}
+      $('sdBatchInfo').textContent=batchInfo();
     }
     function readRough(){
       const g=id=>$(id)?$(id).value.replace(',','.'):'';
-      D.rough={on:!!($('sdRoughOn')&&$('sdRoughOn').checked),count:Number(g('sdRoughN')),step:Number(g('sdRoughStep')),gap:Number(g('sdRoughGap')),dia:Number(g('sdRoughDia')),depth:Number(g('sdRoughDepth'))};
+      D.rough={on:!!($('sdRoughOn')&&$('sdRoughOn').checked),dia:Number(g('sdRoughDia')),leave:g('sdRoughLeave')===''?2:Number(g('sdRoughLeave')),n:Number(g('sdRoughN'))};
     }
     function syncRoughUi(){
       const r=D.rough||{},w=document.querySelector('.sdRoughWrap');if(!w)return;
-      w.style.display=isMold()?'block':'none';
+      w.style.display=isMold()?'block':'none';syncBatchUi();
       $('sdRoughOn').checked=!!r.on;$('sdRoughRow').style.display=r.on?'':'none';
       if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#sdRoughRow'))return;
-      $('sdRoughN').value=r.count;$('sdRoughStep').value=r.step;$('sdRoughGap').value=r.gap;$('sdRoughDia').value=r.dia;$('sdRoughDepth').value=r.depth;
+      $('sdRoughDia').value=r.dia;$('sdRoughLeave').value=r.leave;$('sdRoughN').value=r.n;
     }
     function toProfile(cur,forceMold){
-      checkBlocks();readInputs();readRough();{const c=document.querySelector('.sdSymCb');if(c&&isMold()&&cur)D.sym=c.checked;}
+      checkBlocks();readInputs();readRough();readBatch();{const c=document.querySelector('.sdSymCb');if(c&&isMold()&&cur)D.sym=c.checked;}
       const mold=!!forceMold||isMold();
       if(cur){if(state.objectType!=='profile'||state.kind==='tsulaga')throw new Error('Откройте изделие «Профиль».');if(!D.blocks.length)throw new Error('Добавьте хотя бы один блок.');}
       const reach=mold?0:D.blocks.reduce((m,b)=>Math.max(m,b.center,b.pos),0);
@@ -5354,9 +5405,10 @@ html.demo .demo-off{opacity:.45;cursor:not-allowed}
         return{id:i+1,side:'left',offset:fmt(off),cutter:b.cutter,cutterWidth:b.width,depth:b.depth,mode:bm,allowance:0,startMargin:0,endMargin:0,stepdown:0,feed:'climb'};
       });
       state.sdRough=mold?{...roughCfg()}:undefined;
-      if(mold)roughPasses().forEach(p=>state.profileBands.push({id:state.profileBands.length+1,side:state.profileAxis==='horizontal'?'top':'left',offset:p.center,cutter:'flat',cutterWidth:p.width,depth:p.depth,mode:'on',allowance:0,startMargin:0,endMargin:0,extend:5,rough:true,stepdown:0,feed:'climb'}));
+      let nRough=0;if(mold){const rn=roughCfg().n,rb=roughPasses().map(p=>({id:0,side:state.profileAxis==='horizontal'?'top':'left',offset:p.center,cutter:'flat',cutterWidth:p.width,depth:p.depth,mode:'on',allowance:0,startMargin:0,endMargin:0,extend:5,rough:true,stepdown:rn>1?fmt(p.depth/rn):0,feed:'climb'}));nRough=rb.length;state.profileBands=rb.concat(state.profileBands);state.profileBands.forEach((bd,i)=>bd.id=i+1);}
+      state.batch=mold?{...batchCfg()}:undefined;
       if(symOn){const n0=state.profileBands.length,far=state.profileAxis==='horizontal'?'bottom':'right';state.profileBands=state.profileBands.concat(state.profileBands.map((bd,i)=>({...bd,id:n0+i+1,side:far})));}
-      state.selectedProfileBand=1;
+      state.selectedProfileBand=nRough+1;
       const issues=geometryIssues();
       if(issues.length){const msg='Профиль не создан: '+issues[0];undoOnce();throw new Error(msg);}
       syncInputs();renderProfileBands();updateObjectTypeView();renderTemplateButtons();drawView();persistActiveDesign();D.profSig=profSigNow();D.designId=activeDesignId;
@@ -5398,9 +5450,9 @@ html.demo .demo-off{opacity:.45;cursor:not-allowed}
       D.blocks=[];D.line=[];D.raw=null;sel=0;D.designId=activeDesignId;
       const vertical=state.profileAxis==='vertical',across=Number(vertical?state.width:state.height)||0;
       D.T=clamp(Number(state.thickness)||19,1,100);
-      D.sym=state.sdSym!==false;D.rough=state.sdRough?{...D.rough,...state.sdRough}:{on:false,count:10,step:2,gap:2,dia:6,depth:0};
+      D.sym=state.sdSym!==false;D.rough=state.sdRough?{...D.rough,...state.sdRough}:{on:false,dia:10,leave:2,n:1};D.batch=state.batch?{...D.batch,...state.batch}:{on:false,n:10,cutter:'flat',dia:6,clear:2};
       state.profileBands.forEach(band=>{
-        if(band.rough)return;
+        if(band.rough||band.cut||band.bm||(band.bk&&band.bk>0))return;
         if(!band.cutter||band.cutter==='none'||!cutterShape(band.cutter))return;
         if(isMold()&&state.sdSym===true&&(band.side==='right'||band.side==='bottom'))return;
         const far=band.side==='right'||band.side==='bottom',c=bandCoord(band,across),m=band.mode||'on';
@@ -5637,7 +5689,7 @@ html.demo .demo-off{opacity:.45;cursor:not-allowed}
     $('sdNewFacade').addEventListener('click',()=>wrap(()=>{checkBlocks();readInputs();newDesign('facade',D.fw,D.fh);const m=applyToFacade(false);$('sdOverlay').classList.add('hidden');return 'Создан фасад '+D.fw+' × '+D.fh+' мм: '+m;}));
     $('sdFree').addEventListener('click',()=>wrap(()=>{const m=toFree();$('sdOverlay').classList.add('hidden');return m;}));
     document.querySelectorAll('.sdSymCb').forEach(c=>c.addEventListener('change',()=>{D.sym=c.checked;try{render();}catch(e){}}));
-    ['sdRoughOn','sdRoughN','sdRoughStep','sdRoughGap','sdRoughDia','sdRoughDepth'].forEach(id=>$(id).addEventListener(id==='sdRoughOn'?'change':'input',()=>{readRough();if(id==='sdRoughOn')syncRoughUi();try{render();}catch(e){}}));
+    ['sdRoughOn','sdRoughDia','sdRoughLeave','sdRoughN','sdBatchOn','sdBatchN','sdBatchDia','sdBatchClear','sdBatchCutter'].forEach(id=>$(id).addEventListener(id==='sdRoughOn'||id==='sdBatchOn'||id==='sdBatchCutter'?'change':'input',()=>{readRough();readBatch();if(id==='sdRoughOn'||id==='sdBatchOn')syncRoughUi();else syncBatchUi();try{render();}catch(e){}}));
     $('sdNewMolding').addEventListener('click',()=>wrap(()=>{D.sym=true;const m=toProfile(false,true);$('sdOverlay').classList.add('hidden');return m.replace('Профиль создан','Молдинг создан');}));
     $('sdNewProfile').addEventListener('click',()=>wrap(()=>{const m=toProfile();$('sdOverlay').classList.add('hidden');return m;}));
     $('profileToFrame').addEventListener('click',()=>{try{frameInfo();}catch(error){alert(error.message);return;}$('frW').value=D.fw;$('frH').value=D.fh;$('frInfo').textContent='';$('frameOverlay').classList.remove('hidden');});
@@ -5666,7 +5718,7 @@ html.demo .demo-off{opacity:.45;cursor:not-allowed}
       ${sec('Чего программа НЕ делает',li(['Не создаёт G-код и не управляет станком: траектории по-прежнему делаются в ArtCAM.','3D-модель — расчётная карта высот по вашим фрезам, а не точная симуляция станка. Реальные острые углы и остров между траекториями проверяйте в ArtCAM.','Не знает вашего станка и материала: подачи и обороты вы выбираете сами (см. «Справочник фрез»).']))}
       ${sec('Как устроена работа',li(['1. Создайте изделие (кнопка «＋ Новое» слева).','2. Нарисуйте вектора, задайте фрезу и глубину.','3. Проверьте вид сверху, разрез и 3D.','4. Нажмите «Проверить» внизу.','5. Выгрузите пакет ArtCAM (меню «Форматы»).','6. В ArtCAM создайте траектории и сохраните программу для станка.']))}
       ${sec('Где хранятся данные',li(['Изделия, фрезы и настройки хранятся в браузере на этом устройстве (localStorage).','Очистка данных браузера удалит их. Регулярно нажимайте «Сохранить» вверху: проект запишется в файл JSON.','Открыть сохранённый проект — кнопка «Открыть».','Приложение можно добавить на главный экран телефона (PWA).']))}
-      ${sec('Версия и авторы',li(['Версия 1.6.0.0, сборка v391.','Программист: L3xik0. Всё для КОЛОР — для качества.','Сайт: lexilexiko.github.io/Facade-Lab']))}</div>`;
+      ${sec('Версия и авторы',li(['Версия 1.6.0.0, сборка v404.','Программист: L3xik0. Всё для КОЛОР — для качества.','Сайт: lexilexiko.github.io/Facade-Lab']))}</div>`;
 
     const startHtml=`<ol class="gd-steps">
       <li><b>Создайте изделие.</b> Слева выберите тип (Фасад, Витрина, Пилястра…), задайте ширину, высоту и нажмите «＋ Новое». Толщину листа укажите в блоке «Основа».</li>
@@ -6923,7 +6975,31 @@ html.demo .demo-off{opacity:.45;cursor:not-allowed}
       used.add(candidate);return candidate;
     };
   }
-  function createSvgExport() {
+  // «Пачка» молдингов: только при выгрузке. N одинаковых молдингов рядом, между ними и по краям — длинные полосы выреза (не замкнутый контур), поперёк — две полосы по торцам.
+  let exportBatchActive=false;
+  function exportBatchPlan(cfg){
+    const b=cfg||state.batch;if(!b||!b.on||!(b.n>1)||state.objectType!=='profile'||state.kind!=='molding'||!state.profileBands.length)return null;
+    const vertical=state.profileAxis!=='horizontal',W=Number(vertical?state.width:state.height),Lm=Number(vertical?state.height:state.width),T=Number(state.thickness)||19;
+    const dia=Number(b.dia)||6,clear=Number(b.clear)||0,n=Math.round(b.n),m=5,near=vertical?'left':'top';
+    const real=state.profileBands.filter(x=>!x.cross&&!x.cut);if(!real.length)return null;
+    let mn=Infinity,mx=-Infinity;real.forEach(x=>{const c=bandCoord(x,W),w=Number(x.cutterWidth)||0;mn=Math.min(mn,c-w/2);mx=Math.max(mx,c+w/2);});
+    const overL=Math.max(0,-mn),overR=Math.max(0,mx-W),gap=overL+overR+dia+2*clear,pitch=W+gap,hL=overL+clear+dia/2,X0=hL+m,s0=m+dia;
+    const sheetAcross=n*pitch+2*m,sheetLen=2*s0+Lm,bands=[];let id=1;
+    real.forEach(x=>{const c=bandCoord(x,W);for(let k=0;k<n;k++)bands.push({...x,id:id++,side:near,offset:Math.round((X0+k*pitch+c)*1000)/1000,mode:'on',allowance:0,startMargin:s0+(Number(x.startMargin)||0),endMargin:s0+(Number(x.endMargin)||0),extend:5});});
+    const cutBase={cutter:b.cutter||'flat',cutterWidth:dia,depth:T,mode:'on',allowance:0,startMargin:0,endMargin:0,stepdown:0,feed:'climb',cut:true,side:near};
+    for(let k=0;k<=n;k++)bands.push({...cutBase,id:id++,offset:Math.round((m+k*pitch)*1000)/1000});
+    [s0-dia/2,s0+Lm+dia/2].forEach(y=>bands.push({...cutBase,id:id++,offset:y,cross:true,extend:0}));
+    return{bands,sheetAcross,sheetLen,pitch,gap,overL,overR,W:vertical?sheetAcross:sheetLen,H:vertical?sheetLen:sheetAcross};
+  }
+  function withBatchExport(fn){
+    const pl=exportBatchPlan();if(!pl)return fn();
+    const saved={w:state.width,h:state.height,b:state.profileBands,f:exportBatchActive};
+    try{state.width=pl.W;state.height=pl.H;state.profileBands=pl.bands;exportBatchActive=true;return fn();}
+    finally{state.width=saved.w;state.height=saved.h;state.profileBands=saved.b;exportBatchActive=saved.f;}
+  }
+  function createSvgExport(){return withBatchExport(createSvgExportRaw);}
+  function createDxfExport(){return withBatchExport(createDxfExportRaw);}
+  function createSvgExportRaw() {
     const W=state.width,H=state.height;
     const previous=lastGeometry;
     lastGeometry={x:0,y:0,scale:1,width:W,height:H};
@@ -6938,7 +7014,7 @@ html.demo .demo-off{opacity:.45;cursor:not-allowed}
         allCustomVectors().forEach((vector,index)=>add(nameOf(dxfLayerHead(state.contours.length+2+index,vector.type==='point'?`Точка ${index+1}`:`Линия ${index+1}`),null),[customVectorSvgPath(vector)]));
         state.importedPaths.forEach((item,index)=>add(nameOf(dxfLayerHead(state.contours.length+allCustomVectors().length+2+index,item.name||`Импорт ${index+1}`),null),[{d:item.d,map:importedMapPoint(item,W,H)}]));
       }else{
-        add('OUTER',[outerRectPath(0,0,W,H)]);
+        if(!exportBatchActive)add('OUTER',[outerRectPath(0,0,W,H)]);
         if(state.objectType==='profile'&&state.kind!=='tsulaga')operationVectorPaths().forEach((path,index)=>{const band=state.profileBands[index],pass=band?{cutter:band.cutter,diameter:Number(band.cutterWidth),depth:Number(band.depth),side:band.mode==='inside'?'inside':band.mode==='outside'?'outside':'on'}:null;add(nameOf('V'+String(index+1).padStart(2,'0'),pass),[path]);});
         else operationVectorPaths().forEach((path,index)=>add('PASS_'+(index+1),[path]));
       }
@@ -7049,7 +7125,7 @@ html.demo .demo-off{opacity:.45;cursor:not-allowed}
     const slug=artcamSlug(String(label||'VEKTOR').replace(/[«»"]/g,''),14);
     return `V${num}_${slug}`;
   }
-  function createDxfExport() {
+  function createDxfExportRaw() {
     const W=state.width,H=state.height,lines=['0','SECTION','2','HEADER','9','$ACADVER','1','AC1009','9','$INSUNITS','70','4','0','ENDSEC','0','SECTION','2','ENTITIES'];
     const mapPoint=point=>({x:point.x,y:H-point.y}),previous=lastGeometry,nameOf=layerNamer();
     const blankName=state.kind==='vitrina'?'Основа витрины':state.kind==='pilaster'?'Основа пилястры':state.kind==='lattice'?'Основа решётки':state.kind==='tsulaga'?'Цулага':'Основа';
@@ -7060,7 +7136,7 @@ html.demo .demo-off{opacity:.45;cursor:not-allowed}
         const outerPasses=outerContourCutterPasses(),head=dxfLayerHead(1,blankName);
         if(outerPasses.length)outerPasses.forEach(pass=>appendDxfPath(lines,outerRectPath(0,0,W,H),nameOf(head,pass),mapPoint));
         else appendDxfPath(lines,outerRectPath(0,0,W,H),nameOf(head,null),mapPoint);
-      }else appendDxfPath(lines,outerRectPath(0,0,W,H),nameOf(dxfLayerHead(1,blankName),null),mapPoint);
+      }else if(!exportBatchActive)appendDxfPath(lines,outerRectPath(0,0,W,H),nameOf(dxfLayerHead(1,blankName),null),mapPoint);
       if(state.objectType==='facade'){
         state.contours.forEach((contour,index)=>{
           if(contour.partBox)return;
@@ -7198,7 +7274,8 @@ html.demo .demo-off{opacity:.45;cursor:not-allowed}
     end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);end.setUint32(12,centralSize,true);end.setUint32(16,offset,true);
     return new Blob([...parts,...central,new Uint8Array(end.buffer)],{type:'application/zip'});
   }
-  function buildArtcamPackage() {
+  function buildArtcamPackage(){return withBatchExport(buildArtcamPackageRaw);}
+  function buildArtcamPackageRaw() {
     const W=state.width,H=state.height,thickness=Number(state.thickness)||0;
     const lines=['0','SECTION','2','HEADER','9','$ACADVER','1','AC1009','9','$INSUNITS','70','4','0','ENDSEC','0','SECTION','2','ENTITIES'];
     const mapPoint=point=>({x:point.x,y:H-point.y}),previous=lastGeometry;
@@ -7266,7 +7343,7 @@ html.demo .demo-off{opacity:.45;cursor:not-allowed}
         state.profileBands.forEach((band,index)=>{
           const path=paths[index];if(!path)return;
           const draw=layer=>appendDxfPath(lines,path,layer,mapPoint);
-          if(band.cutter&&band.cutter!=='none')addOperation({role:`PROF${pad(index+1)}`,title:band.rough?`Черновой проход ${index+1}`:`Вектор профиля ${index+1}`,pass:{cutter:band.cutter,diameter:band.cutterWidth,depth:band.depth,side:'on',...bandPassExtra(band)},note:`${band.side} · отступ ${measure(band.offset)} мм${band.mode&&band.mode!=='on'?` · ${band.mode==='inside'?'внутри':'снаружи'}${Number(band.allowance)>0?` +${measure(band.allowance)} припуск`:''}`:''}${Number(band.startMargin)||Number(band.endMargin)?` · торцы ${measure(band.startMargin||0)}/${measure(band.endMargin||0)}`:''}`,draw});
+          if(band.cutter&&band.cutter!=='none')addOperation({role:`PROF${pad(index+1)}`,title:band.rough?`Черновой проход ${index+1}`:band.cut?`Вырез между молдингами ${index+1}`:`Вектор профиля ${index+1}`,pass:{cutter:band.cutter,diameter:band.cutterWidth,depth:band.depth,side:'on',...bandPassExtra(band)},note:`${band.side} · отступ ${measure(band.offset)} мм${band.mode&&band.mode!=='on'?` · ${band.mode==='inside'?'внутри':'снаружи'}${Number(band.allowance)>0?` +${measure(band.allowance)} припуск`:''}`:''}${Number(band.startMargin)||Number(band.endMargin)?` · торцы ${measure(band.startMargin||0)}/${measure(band.endMargin||0)}`:''}`,draw});
           else addGeometry(`PROF${pad(index+1)}`,draw);
         });
       }else if(state.objectType==='comb'){
@@ -7794,7 +7871,7 @@ html.demo .demo-off{opacity:.45;cursor:not-allowed}
     const allowed=['name','outerShift','template','width','height','thickness','inset','secondInset','panelInset','radius','profileDepth','profilePitch','profileLand','profileRadius','material','grain','symmetry','profileType','toolPreset','roughDiameter','roughPass','roughRpm','roughFeed','finishDiameter','finishPass','finishRpm','finishFeed','objectType','profileAxis','profileBands','selectedProfileBand','profileCutter','profileSide','profileOffset','profileBandWidth','profileCutWidth','profileCutDepth','outerCornerRadius','outline','rust','kind','kindSig','vitrina','tsulaga','pilaster','outerCutter','outerDiameter','outerDepth','outerFormHeight','outerAdditionalCutters','outerSide','outerAllowance','outerFeed','outerStepdown','outerCorners','combDirection','combCutter','combStart','combEnd','combPitch','combCutWidth','combCutDepth','combBeforeStep','combAfterStep','combMode','combFirstWhole','combLastWhole','combExactPitch','combFit','combTopMin','combTopMax','combCenterStep','combGroove','combGrooveMode','combGrooveShow','combSecOn','combXOn','combXCutter','combXWidth','combXDepth','combXPlace','facadeTexture','sheetWidth','sheetHeight','sheetThickness','sheetMargin','partGap','cuttingItems','customVectors','contours','pockets','importedPaths','layers'];
     snapshot();allowed.forEach(key=>{if(project[key]!==undefined)state[key]=project[key];});
     {const pv=project.preVitrina;state.preVitrina=pv&&typeof pv==='object'&&Array.isArray(pv.contours)&&Array.isArray(pv.pockets)?{contours:pv.contours,pockets:pv.pockets,name:String(pv.name||'Фасад').slice(0,40)}:null;}
-    state.combBeforeStep=project.combBeforeStep===true;state.combAfterStep=project.combAfterStep===true;state.combMode='planes';state.combExactPitch=project.combExactPitch===true;state.combFit=combNormFit(project.combFit,project.combExactPitch===true);state.combTopMin=Math.max(0,Number(project.combTopMin)||0);state.combTopMax=Math.max(0,Number(project.combTopMax)||0);state.combCenterStep=project.combCenterStep===true;state.combGroove=Math.max(0,Number(project.combGroove)||0);state.impostMode=project.impostMode==='band'?'band':'between';state.imposts=(v=>Array.isArray(v)?v.filter(im=>im&&(im.axis==='h'||im.axis==='v')).map(im=>({axis:im.axis,pos:Math.max(0,Number(im.pos)||0),width:Math.max(0,Number(im.width)||0)})).slice(0,20):[])(project.imposts);state.preImpost=(pv=>pv&&typeof pv==='object'&&Array.isArray(pv.contours)&&Array.isArray(pv.pockets)?{contours:pv.contours,pockets:pv.pockets}:null)(project.preImpost);state.combSecOn=project.combSecOn===true;state.combSections=(v=>Array.isArray(v)?v.filter(sec=>sec&&(sec.type==='comb'||sec.type==='impost')).map(sec=>({type:sec.type,size:Math.max(0,Number(sec.size)||0)})).slice(0,40):[])(project.combSections);state.combGrooveMode=['contour','contourcenter'].includes(project.combGrooveMode)?project.combGrooveMode:'auto';state.combGrooveShow=project.combGrooveShow!==false;state.combFirstWhole=project.combFirstWhole!==false;state.combLastWhole=project.combLastWhole!==false;
+    state.combBeforeStep=project.combBeforeStep===true;state.combAfterStep=project.combAfterStep===true;state.combMode='planes';state.combExactPitch=project.combExactPitch===true;state.combFit=combNormFit(project.combFit,project.combExactPitch===true);state.combTopMin=Math.max(0,Number(project.combTopMin)||0);state.combTopMax=Math.max(0,Number(project.combTopMax)||0);state.combCenterStep=project.combCenterStep===true;state.combGroove=Math.max(0,Number(project.combGroove)||0);state.impostMode=project.impostMode==='band'?'band':'between';state.imposts=(v=>Array.isArray(v)?v.filter(im=>im&&(im.axis==='h'||im.axis==='v')).map(im=>({axis:im.axis,pos:Math.max(0,Number(im.pos)||0),width:Math.max(0,Number(im.width)||0)})).slice(0,20):[])(project.imposts);state.textures=sanitizeTextures(project.textures&&project.textures.length?project.textures:(project.texture?[project.texture]:[]));delete state.texture;state.preImpost=(pv=>pv&&typeof pv==='object'&&Array.isArray(pv.contours)&&Array.isArray(pv.pockets)?{contours:pv.contours,pockets:pv.pockets}:null)(project.preImpost);state.combSecOn=project.combSecOn===true;state.combSections=(v=>Array.isArray(v)?v.filter(sec=>sec&&(sec.type==='comb'||sec.type==='impost')).map(sec=>({type:sec.type,size:Math.max(0,Number(sec.size)||0)})).slice(0,40):[])(project.combSections);state.combGrooveMode=['contour','contourcenter'].includes(project.combGrooveMode)?project.combGrooveMode:'auto';state.combGrooveShow=project.combGrooveShow!==false;state.combFirstWhole=project.combFirstWhole!==false;state.combLastWhole=project.combLastWhole!==false;
     state.facadeTexture=['pencil','graphite','paper','mdf','veneer','plain'].includes(project.facadeTexture)?project.facadeTexture:'pencil';
     state.customVectors=Array.isArray(state.customVectors)?state.customVectors.map(vector=>{
       const type=['point','line','arc','rect','corner'].includes(vector?.type)?vector.type:null;
@@ -7834,7 +7911,7 @@ html.demo .demo-off{opacity:.45;cursor:not-allowed}
       id:Number.isInteger(band?.id)?band.id:index+1,side:['left','right','top','bottom'].includes(band?.side)?band.side:(state.profileAxis==='vertical'?'left':'top'),
       offset:Number(band?.offset),cutter:typeof band?.cutter==='string'?band.cutter:project.profileCutter||'round',
       cutterWidth:Number(band?.cutterWidth??band?.width??project.profileCutWidth??6),depth:Number(band?.depth??project.profileCutDepth??4.4),
-      mode:['on','inside','outside'].includes(band?.mode)?band.mode:'on',allowance:Math.max(0,Number(band?.allowance)||0),startMargin:Math.max(0,Number(band?.startMargin)||0),endMargin:Math.max(0,Number(band?.endMargin)||0),stepdown:Math.max(0,Number(band?.stepdown)||0),feed:band?.feed==='conventional'?'conventional':'climb',...(band?.rough?{rough:true,extend:Math.max(0,Number(band?.extend)||0)}:{})
+      mode:['on','inside','outside'].includes(band?.mode)?band.mode:'on',allowance:Math.max(0,Number(band?.allowance)||0),startMargin:Math.max(0,Number(band?.startMargin)||0),endMargin:Math.max(0,Number(band?.endMargin)||0),stepdown:Math.max(0,Number(band?.stepdown)||0),feed:band?.feed==='conventional'?'conventional':'climb',...(band?.rough?{rough:true,extend:Math.max(0,Number(band?.extend)||0)}:{}),...(band?.cut?{cut:true}:{}),...(Number.isInteger(band?.bk)?{bk:band.bk,bm:!!band.bm}:{})
     })).filter(band=>Number.isFinite(band.offset)&&Number.isFinite(band.cutterWidth)&&Number.isFinite(band.depth));
     state.selectedProfileBand=state.profileBands.some(band=>band.id===Number(state.selectedProfileBand))?Number(state.selectedProfileBand):(state.profileBands[0]?.id||0);
     state.outerCornerRadius=Number(state.outerCornerRadius)||0;
@@ -7858,7 +7935,7 @@ html.demo .demo-off{opacity:.45;cursor:not-allowed}
       combDirection:['vertical','horizontal','both'].includes(item.combDirection)?item.combDirection:'vertical',
       combStart:Number(item.combStart)||0,combEnd:Number(item.combEnd)||0,combPitch:Number(item.combPitch)||12,
       combCutter:typeof item.combCutter==='string'?item.combCutter:'round',      combCutWidth:Number(item.combCutWidth)||3,combCutDepth:Number(item.combCutDepth)||2,
-      combBeforeStep:item.combBeforeStep===true,combAfterStep:item.combAfterStep===true,combMode:'planes',combFirstWhole:item.combFirstWhole!==false,combExactPitch:item.combExactPitch===true,combFit:combNormFit(item.combFit,item.combExactPitch===true),combTopMin:Math.max(0,Number(item.combTopMin)||0),combTopMax:Math.max(0,Number(item.combTopMax)||0),combCenterStep:item.combCenterStep===true,combGroove:Math.max(0,Number(item.combGroove)||0),imposts:(v=>Array.isArray(v)?v.filter(im=>im&&(im.axis==='h'||im.axis==='v')).map(im=>({axis:im.axis,pos:Math.max(0,Number(im.pos)||0),width:Math.max(0,Number(im.width)||0)})).slice(0,20):[])(item.imposts),combSecOn:item.combSecOn===true,combSections:(v=>Array.isArray(v)?v.filter(sec=>sec&&(sec.type==='comb'||sec.type==='impost')).map(sec=>({type:sec.type,size:Math.max(0,Number(sec.size)||0)})).slice(0,40):[])(item.combSections),combGrooveMode:['contour','contourcenter'].includes(item.combGrooveMode)?item.combGrooveMode:'auto',combGrooveShow:item.combGrooveShow!==false,combLastWhole:item.combLastWhole!==false,combXOn:item.combXOn===true,combXCutter:typeof item.combXCutter==='string'?item.combXCutter:'v90',combXWidth:Number(item.combXWidth)||3,combXDepth:Number(item.combXDepth)||1.5,combXPlace:typeof item.combXPlace==='string'?item.combXPlace:'edges'
+      combBeforeStep:item.combBeforeStep===true,combAfterStep:item.combAfterStep===true,combMode:'planes',combFirstWhole:item.combFirstWhole!==false,combExactPitch:item.combExactPitch===true,combFit:combNormFit(item.combFit,item.combExactPitch===true),combTopMin:Math.max(0,Number(item.combTopMin)||0),combTopMax:Math.max(0,Number(item.combTopMax)||0),combCenterStep:item.combCenterStep===true,combGroove:Math.max(0,Number(item.combGroove)||0),imposts:(v=>Array.isArray(v)?v.filter(im=>im&&(im.axis==='h'||im.axis==='v')).map(im=>({axis:im.axis,pos:Math.max(0,Number(im.pos)||0),width:Math.max(0,Number(im.width)||0)})).slice(0,20):[])(item.imposts),textures:sanitizeTextures(item.textures&&item.textures.length?item.textures:(item.texture?[item.texture]:[])),combSecOn:item.combSecOn===true,combSections:(v=>Array.isArray(v)?v.filter(sec=>sec&&(sec.type==='comb'||sec.type==='impost')).map(sec=>({type:sec.type,size:Math.max(0,Number(sec.size)||0)})).slice(0,40):[])(item.combSections),combGrooveMode:['contour','contourcenter'].includes(item.combGrooveMode)?item.combGrooveMode:'auto',combGrooveShow:item.combGrooveShow!==false,combLastWhole:item.combLastWhole!==false,combXOn:item.combXOn===true,combXCutter:typeof item.combXCutter==='string'?item.combXCutter:'v90',combXWidth:Number(item.combXWidth)||3,combXDepth:Number(item.combXDepth)||1.5,combXPlace:typeof item.combXPlace==='string'?item.combXPlace:'edges'
     })):[]; 
     selectedPocketRegion=null;nextContourId=Math.max(1,...state.contours.map(contour=>contour.id+1));state.selectedContour=0;state.layers={...initialState.layers,...(state.layers||{})};state.selectedVector=-1;state.selectedImport=-1;renderCutterOptions();syncInputs();renderProfileBands();renderCuttingList();updateObjectTypeView();renderTemplateButtons();drawView();
   }
@@ -11472,7 +11549,7 @@ html.demo .demo-off{opacity:.45;cursor:not-allowed}
     }else changeKindSettings('vitrina',set);
     $('vitDlgOverlay').classList.add('hidden');$('footerStatus').textContent=`Витрина: рамка ${v.f}, выборка ${v.qw}×${v.D} мм, фреза Ø${v.dia}`;
   });
-  /*LOG_BEGIN*/const APP_BUILD="v391";const APP_LOG=[["v391", ["Молдинг, редактор: «Черновая фреза». Галочка добавляет N параллельных проходов плоской фрезой (по умолчанию 10 проходов, шаг 2 мм, Ø6, первый — через 2 мм внутрь от начала самой первой фрезы, глубина как у самой глубокой), чтобы профильными фрезами резать меньше. В редакторе проходы показаны блёклым. В чертеже они идут отдельными векторами «Черновой проход», каждый длиннее детали на 5 мм с каждого конца (легко узнать в АртКАМ). При симметрии зеркалятся."]], ["v390", ["«О программе»: теперь там номер сборки и список «Что нового» (последние версии) — видно, какая версия реально открыта."]], ["v389", ["Витрина на фасаде с импостами: окно, четверть и сквозная выборка теперь строятся в каждой части (раньше не создавались вообще, поэтому в 3D выборки не было)."]], ["v388", ["Импосты: горизонтальный импост теперь задаётся центром от НИЗА детали (как будет на изделии), вертикальный — от левого края. Внутренне ничего не сдвигается: меняется только то, как вводится и показывается число.", "Импосты: служебные контуры «Основа · часть N», которые появлялись при «Собрать по частям», больше не попадают в DXF/SVG и карту листа (раньше экспорт содержал два лишних контура).", "Импосты: исправлена ошибка в консоли при вводе значения в списке импостов."]], ["v387", ["3D больше не зависает на изделиях со множеством векторов и выборок (решётка, 80 окон: расчёт 4,5 с → 0,3 с на ПК). Расчёт теперь пропускает вектора и выборки, которые далеко от текущей точки сетки."]], ["v386", ["Свои форматы файлов: проект .flproj, набор фрез .flcut, стили .flstyle. Внутри метка типа; старые .json по-прежнему открываются. Если загрузить файл не туда (например, стили в окно проектов), программа скажет, что это за файл и куда его грузить.", "Просмотр 3D-моделей: «Открыть» теперь понимает .stl и .obj (например, из SketchUp). Модель открывается в окне, вращается мышью/пальцем, есть масштаб и каркас. Только просмотр."]], ["v385", ["«Решётка» теперь один самостоятельный объект в списке «Новое изделие» (как Профиль, Молдинг, Гребёнка), а не два пункта. У неё своя панель «Решётка» с выбором рисунка (Квадраты / Ромбы) и свой нижний бар инструментов: Выбор, Линейка, Замеры, Импорт."]], ["v384", ["Новое изделие «Решётка» (вставка в витрину), два варианта: «Решётка: квадраты» и «Решётка: ромбы». Окна вырезаются насквозь прямой фрезой Ø6, меняются только ширина и высота (окна и перемычки подгоняются сами). Виды только «Вид сверху» и «3D»: разрез и редактор для решётки скрыты. Векторы окон обычные — их можно править, а позже заменить импортом своих узоров."]], ["v383", ["Профиль: вектор можно выносить за край заготовки (в том числе целиком за профиль) — ошибки «не задевает заготовку» и «отступ должен быть в пределах заготовки» убраны. Редактор применяет любое положение блоков как есть, без сдвига к краю."]], ["v382", ["Редактор на телефоне: ручка высоты чертежа снова тонкая полоска под чертежом (а не кнопка), её можно тянуть вверх-вниз.", "Кнопки инструментов собраны плотнее (линейка в том же блоке), меньше переносов.", "В редакторе на телефоне скрыты нижняя панель (Стили, масштаб) и нижняя строка (DXF/SVG и т.д.) — больше места под чертёж."]], ["v381", ["Молдинг: зеркальная сторона сразу видна в редакторе блёклым пунктиром (включается галочкой «Симметрично»)."]], ["v380", ["Новое изделие «Молдинг» (Новое → Молдинг). Как профиль, но векторы всегда «вдоль» (без внутри/снаружи) и двигаются куда угодно, в том числе за границу профиля — без смещений и ограничений. Кнопка «Создать молдинг (симметрично)» в редакторе и галочка «Симметрично»: видна одна сторона, при «Применить» те же полосы сразу ставятся зеркально; выключил — только одна сторона.", "Обычный профиль оставлен как в v379."]]];/*LOG_END*/
+  /*LOG_BEGIN*/const APP_BUILD="v404";const APP_LOG=[["v404", ["3D: исправлена кнопка «Фон» — фон теперь задаётся напрямую на холсте и подложке и сразу перерисовывается (раньше на некоторых телефонах не менялся)."]], ["v403", ["3D, нижняя панель: вместо выпадающих списков — кнопки (Вид, Фон, Отделка, Фактура). Покраска: палитры RAL Classic (213 цветов, поиск по коду и названию) и NCS (ввод кода вроде S 2030-Y90R, цвет — приближение для экрана), плюс 12 быстрых цветов и свой цвет. Новая «Фактура»: гладко / шагрень / крупная — мелкая неровность поверхности, привязана к детали (не мерцает при вращении) и работает с бликами лака. Глянец стал мягче."]], ["v402", ["3D: в нижней панели (раньше там были 2D-кнопки) теперь управление просмотром: «Вид» (цветная карта глубины / свет и тень / покраска и лак), «Цвет» (12 цветов + свой), «Отделка» (грунт, матовый лак, шёлк, глянцевый лак, зеркальный глянец) и «Фон» (студия, белый, серый, тёмная студия, комната со стеной и полом). Глянец отражает студийный свет и меняется при вращении. Выбор запоминается. Только для просмотра — на траектории и файлы не влияет."]], ["v401", ["Текстура: у слоя теперь выбирается настоящая фреза из каталога (V-фреза, прямая, радиусная, волновой профиль, свои фрезы). Узор берётся по реальной форме фрезы: диаметр = размер, глубина — на сколько она заходит. Если фреза не выбрана — прежний выбор формы вручную (сфера, конус и т. д.). У своей фрезы диаметр подставляется из каталога."]], ["v400", ["Текстура: можно добавлять несколько слоёв (фрез/узоров) — «+ Слой», выбор слоя в списке, «Удалить». У каждого слоя свои форма, размер, глубина, область и шаг; в каждой точке берётся самый глубокий из слоёв. Старые проекты с одной текстурой открываются как один слой."]], ["v399", ["Новая кнопка «Текстура» (фасад, по мотивам «Текстурирования рельефа» АртКАМ): область (вся поверхность или внутри контура), форма узора (сфера, эллипс, конус, пирамида, плетение), размер, глубина Z, радиус вершины / усечение / ширина эллипса / ширина полосы, шаг по X и Y в % размера, сдвиг рядов, сглаживание краёв, режим «вычесть / добавить». Видна в 3D и входит в «Карту высот». В DXF/SVG и траектории не попадает."]], ["v398", ["Новый экспорт «▦ Карта высот» (меню «Форматы»): 16-битный PNG с рельефом обработки (белый — верх, чёрный — насквозь) + текстовый файл с размерами. Шаг 0,5 / 0,25 / 0,2 / 0,1 мм на пиксель (слишком большая картинка шаг увеличит сама). Размер в пикселях/метр записан в PNG. Для импорта рельефа в АртКАМ и подобные программы."]], ["v397", ["Импосты: ширину можно ставить 0 — части разделяются без полосы импоста, расстояние между рамками частей тогда равно просто расстоянию рамки (раньше ноль считался «нет импоста» и фасад не собирался)."]], ["v396", ["Пачка: поперечный вырез по торцам теперь идёт вплотную к краю молдинга, а векторы фрез выходят за торец на 5 мм (наезжают на вырез) — следы входа/выхода фрезы остаются на отходе и отрезаются вместе с ним."]], ["v395", ["«Пачка» молдингов переделана: молдинг остаётся ОДНИМ (вид, 3D, чертёж как обычно), а N штук собираются только при выгрузке DXF/SVG/пакета АртКАМ. Галочка, количество, фреза выреза + её Ø и запас до фрез. Расстояние считается само: вылет фрез за края молдинга + Ø выреза + запас с двух сторон. Контур не рисуется: вместо него длинные полосы выреза вдоль (между молдингами и по краям) и две поперечные полосы по торцам, концы выступают на 5 мм («захват»). Векторы молдингов повторяются со сдвигом на шаг."]], ["v394", ["Молдинг, редактор: «Пачка». Галочка + количество, зазор между молдингами (задаётся вручную) и фреза выреза с Ø. Программа собирает N одинаковых молдингов на одной заготовке рядом (ширина = N × ширина + (N−1) × зазор), в каждом свои векторы, черновая и зеркальная сторона; между ними вектор выреза по центру зазора на всю толщину, идёт последним. Если зазор не больше Ø фрезы выреза — сообщение и пачка не строится. Редактор показывает общую ширину и сколько остаётся до каждого молдинга."]], ["v393", ["Черновая фреза (молдинг) снова переделана: ОДНА плоская фреза (Ø выбирается, по умолчанию 10) проходит над всеми профильными фрезами сразу, по всей их ширине, перед ними, на глубину «самая глубокая − недорез» (по умолчанию 2 мм). Можно 1–5 проходов по глубине. Вектор длиннее на 5 мм с каждого конца."]]];/*LOG_END*/
   function renderAboutLog(){
     try{
       $('aboutBuild').textContent='сборка '+APP_BUILD;
@@ -12860,14 +12937,72 @@ html.demo .demo-off{opacity:.45;cursor:not-allowed}
     }
     return{positions:new Float32Array(positions),normals:new Float32Array(normals),indices:new Uint32Array(indices),w,h,thick,nx:0,ny:0,passes:1,prism:true};
   }
+  // ===== Текстура (по мотивам «Текстурирование рельефа» АртКАМ): повторяющийся узор из выбранной формы по всей поверхности или внутри контура =====
+  const TEXTURE_SHAPES={sphere:'Сфера (шаровая)',ellipse:'Эллипс',cone:'Конус (V-образная)',pyramid:'Пирамида',weave:'Плетение'};
+  const TEXTURE_DEFAULT={on:false,shape:'sphere',size:8,horiz:100,tip:0,trunc:0,bar:50,depth:1.5,xr:100,yr:100,shift:50,blend:0,mode:'cut',area:'all'};
+  function sanitizeTexture(v){
+    const t=v&&typeof v==='object'?v:{},d=TEXTURE_DEFAULT,num=(x,lo,hi,def)=>{x=Number(x);return Number.isFinite(x)?Math.min(hi,Math.max(lo,x)):def;};
+    return{cutter:typeof t.cutter==='string'?t.cutter:'',on:t.on===true,shape:TEXTURE_SHAPES[t.shape]?t.shape:d.shape,size:num(t.size,.5,200,d.size),horiz:num(t.horiz,10,400,d.horiz),tip:num(t.tip,0,95,d.tip),trunc:num(t.trunc,0,95,d.trunc),bar:num(t.bar,10,95,d.bar),depth:num(t.depth,.05,60,d.depth),xr:num(t.xr,20,400,d.xr),yr:num(t.yr,20,400,d.yr),shift:num(t.shift,0,100,d.shift),blend:num(t.blend,0,200,d.blend),mode:t.mode==='add'?'add':'cut',area:t.area==='all'||t.area===undefined?'all':(Number.isInteger(Number(t.area))?Number(t.area):'all')};
+  }
+  const sanitizeTextures=v=>(Array.isArray(v)?v:[]).filter(x=>x&&typeof x==='object').slice(0,8).map(sanitizeTexture);
+  const textureLayers=()=>sanitizeTextures(state.textures&&state.textures.length?state.textures:(state.texture?[state.texture]:[]));
+  // глубина (мм вниз от лица) в точке; 0 вне узора
+  function textureDepthAt(t,x,y){
+    if(t.cutter){
+      const sh=cutterShape(t.cutter);
+      if(sh){
+        const py2=Math.max(.2,t.size*t.yr/100),px2=Math.max(.2,t.size*t.xr/100),j2=Math.floor(y/py2),ox2=(j2&1)?px2*t.shift/100:0;
+        let f2=(x-ox2)/px2;f2-=Math.floor(f2);const u2=(f2-.5)*px2,v2=((y/py2-j2)-.5)*py2,r2=Math.hypot(u2,v2)/(t.size/2);
+        const d2=cutterReliefDepth(sh,r2,t.depth,t.size);
+        return t.mode==='add'?Math.max(0,t.depth-d2):d2;
+      }
+    }
+    const sx=t.size*(t.shape==='ellipse'?t.horiz/100:1),sy=t.size,px=Math.max(.2,t.size*t.xr/100),py=Math.max(.2,t.size*t.yr/100);
+    const j=Math.floor(y/py),ox=(j&1)?px*t.shift/100:0;
+    let fx=(x-ox)/px,i=Math.floor(fx);fx-=i;const u=(fx-.5)*px,v=((y/py-j)-.5)*py;
+    const rx=sx/2,ry=sy/2;let h=0;
+    if(t.shape==='sphere'||t.shape==='ellipse'){const r2=(u/rx)**2+(v/ry)**2;if(r2<1)h=Math.sqrt(1-r2);}
+    else if(t.shape==='cone'||t.shape==='pyramid'){
+      const r=t.shape==='cone'?Math.hypot(u/rx,v/ry):Math.max(Math.abs(u/rx),Math.abs(v/ry));
+      if(r<1){const tip=t.tip/100;h=tip>=.999?1:Math.min(1,(1-r)/(1-tip));h=Math.min(h,1-t.trunc/100);}
+    }else{
+      // плетение: горизонтальные и вертикальные полосы шириной «bar»% от шага, через одну сверху/снизу
+      const bw=t.bar/100,cx=px,cy=py,ui=(x/cx),uj=(y/cy),fi=ui-Math.floor(ui),fj=uj-Math.floor(uj),over=((Math.floor(ui)+Math.floor(uj))&1)===0;
+      const prof=q=>{const a=Math.abs(q-.5)*2/bw;return a<1?Math.sqrt(1-a*a):0;};
+      const hb=prof(fj),vb=prof(fi);h=hb>0&&vb>0?(over?hb:vb):Math.max(hb,vb);
+    }
+    return t.mode==='add'?t.depth*(1-h):t.depth*h;
+  }
+  // подготовка: даёт функцию (x,y)->глубина или null; контур-область проверяется по пути в скрытом svg
+  function real3DTexture(svg,w,h){
+    if(state.objectType!=='facade')return null;
+    const layers=textureLayers().filter(t=>t.on).map(t=>{
+      let areaPath=null;
+      if(t.area!=='all'){const c=state.contours.find(k=>k.id===t.area);if(c){try{const el=document.createElementNS('http://www.w3.org/2000/svg','path');el.setAttribute('d',contourPath(c,1,0,0,getContourBounds(c.id)));svg.appendChild(el);areaPath=el;}catch(e){}}}
+      return{t,areaPath};
+    });
+    if(!layers.length)return null;
+    return{at(x,y){
+      let best=0;
+      for(const L of layers){
+        if(L.areaPath){try{if(!L.areaPath.isPointInFill(new DOMPoint(x,y)))continue;}catch(e){continue;}}
+        let d=textureDepthAt(L.t,x,y);
+        if(L.t.blend>0&&!L.areaPath){const e=Math.min(x,y,w-x,h-y);d*=Math.max(0,Math.min(1,e/L.t.blend));}
+        if(d>best)best=d;
+      }
+      return best;
+    }};
+  }
   function real3DBuild(win){
     if(!win&&state.kind==='tsulaga'&&state.objectType==='profile'&&state.tsulaga)return real3DBuildPrism();
     const w=Math.max(1,Number(state.width)||596),h=Math.max(1,Number(state.height)||716),thick=Math.max(.1,Number(state.thickness)||18),passes=real3DPasses();
     const minWidth=passes.length?Math.min(...passes.map(p=>p.width)):Math.min(w,h)/30;
     const gridStep=real3DHQ?Math.max(.7,Math.min(1.25,minWidth/5)):Math.max(2,Math.min(3,minWidth/2)),gridCap=real3DHQ?560:240,gridMin=real3DHQ?180:120,X0=win?win.x0:0,Y0=win?win.y0:0,XW=win?win.x1-win.x0:w,YH=win?win.y1-win.y0:h,nx=win?(win.nx||win.n):Math.max(gridMin,Math.min(gridCap,Math.ceil(w/gridStep))),ny=win?(win.ny||win.n):Math.max(gridMin,Math.min(gridCap,Math.ceil(h/gridStep)));
     const pocketSvg=document.createElementNS('http://www.w3.org/2000/svg','svg');pocketSvg.style.cssText='position:absolute;left:-10000px;top:-10000px';document.body.appendChild(pocketSvg);const pocketRegions=(state.pockets||[]).map(pocket=>{const region=getPocketRegion(pocket.parentId,pocket.islandId,pocket.regionType||'ring');if(!region||pocket.back||cutterShape(pocket.cutter)!=='flat')return null;const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d',region.outerPath+' '+region.innerPath);path.setAttribute('fill-rule','evenodd');pocketSvg.appendChild(path);let bb=null;try{const r=path.getBBox();bb={x0:r.x-1,y0:r.y-1,x1:r.x+r.width+1,y1:r.y+r.height+1};}catch(e){}return{path,bb,depth:Math.min(Number(pocket.depth)||0,thick)};}).filter(Boolean);let olPath=null;if(outlineValid(state.outline)){olPath=document.createElementNS('http://www.w3.org/2000/svg','path');olPath.setAttribute('d',outlinePathMm(state.outline));pocketSvg.appendChild(olPath);}
+    const tex=real3DTexture(pocketSvg,w,h);
     const heights=new Float32Array((nx+1)*(ny+1)),slabC=new Float32Array((nx+1)*(ny+1)),slabF=new Float32Array((nx+1)*(ny+1));
-    for(let j=0;j<=ny;j++){const y=Y0+YH*j/ny;for(let i=0;i<=nx;i++){const x=X0+XW*i/nx;let z=0;for(const pass of passes){if(pass.miter){const a=(pass.cx-x)*pass.sx,bb=(pass.cy-y)*pass.sy;if(a>=0&&bb>=0&&a<pass.W&&bb<pass.W){const rz=cutterReliefDepth(pass.shape,Math.max(a,bb)/(pass.width/2),pass.depth,pass.width,pass.formHeight);if(rz>=(pass.minCut||0))z=Math.max(z,rz);}continue;}if(pass.ramp){const dx=pass.bx-pass.ax,dy=pass.by-pass.ay,den=dx*dx+dy*dy,t=den?Math.max(0,Math.min(1,((x-pass.ax)*dx+(y-pass.ay)*dy)/den)):0,dist=Math.hypot(x-pass.ax-dx*t,y-pass.ay-dy*t),normalized=dist/(pass.width/2);if(normalized<1){const rz=cutterReliefDepth(pass.shape,normalized,pass.depth,pass.width,pass.formHeight)-(pass.depth-pass.zAt(t));if(rz>=(pass.minCut||0))z=Math.max(z,rz);}continue;}if(pass.bb===undefined){let a0=1e9,b0=1e9,a1=-1e9,b1=-1e9;for(const q of pass.points){if(q[0]<a0)a0=q[0];if(q[0]>a1)a1=q[0];if(q[1]<b0)b0=q[1];if(q[1]>b1)b1=q[1];}const pd=pass.width/2+1;pass.bb=[a0-pd,b0-pd,a1+pd,b1+pd];}if(x<pass.bb[0]||x>pass.bb[2]||y<pass.bb[1]||y>pass.bb[3])continue;const dist=real3DPathDistance(x,y,pass.index),normalized=dist/(pass.width/2);if(normalized<1){const rz=cutterReliefDepth(pass.shape,normalized,pass.depth,pass.width,pass.formHeight);z=Math.max(z,rz);if(pass.uc===undefined){const ut=formTool(pass.shape);pass.uc=ut&&ut.undercut?ut:null;}if(pass.uc){const ce=pass.depth-formUpper(pass.uc,normalized)*pass.width/2;if(ce>.05&&rz>ce+.05){const sidx=j*(nx+1)+i;if(!(slabC[sidx]>0)||ce<slabC[sidx])slabC[sidx]=ce;if(rz>slabF[sidx])slabF[sidx]=rz;}}}}let pkz=0;for(const pocket of pocketRegions){if(pocket.bb&&(x<pocket.bb.x0||x>pocket.bb.x1||y<pocket.bb.y0||y>pocket.bb.y1))continue;try{if(pocket.path.isPointInFill(new DOMPoint(x,y))){z=Math.max(z,pocket.depth);pkz=Math.max(pkz,pocket.depth);}}catch(e){}}{const sidx=j*(nx+1)+i;if(slabC[sidx]>0&&pkz>=slabF[sidx]-.05)slabC[sidx]=0;}if(olPath){try{if(!olPath.isPointInFill(new DOMPoint(x,y)))z=thick;}catch(e){}}heights[j*(nx+1)+i]=Math.min(thick,z);}}pocketSvg.remove();
+    for(let j=0;j<=ny;j++){const y=Y0+YH*j/ny;for(let i=0;i<=nx;i++){const x=X0+XW*i/nx;let z=0;for(const pass of passes){if(pass.miter){const a=(pass.cx-x)*pass.sx,bb=(pass.cy-y)*pass.sy;if(a>=0&&bb>=0&&a<pass.W&&bb<pass.W){const rz=cutterReliefDepth(pass.shape,Math.max(a,bb)/(pass.width/2),pass.depth,pass.width,pass.formHeight);if(rz>=(pass.minCut||0))z=Math.max(z,rz);}continue;}if(pass.ramp){const dx=pass.bx-pass.ax,dy=pass.by-pass.ay,den=dx*dx+dy*dy,t=den?Math.max(0,Math.min(1,((x-pass.ax)*dx+(y-pass.ay)*dy)/den)):0,dist=Math.hypot(x-pass.ax-dx*t,y-pass.ay-dy*t),normalized=dist/(pass.width/2);if(normalized<1){const rz=cutterReliefDepth(pass.shape,normalized,pass.depth,pass.width,pass.formHeight)-(pass.depth-pass.zAt(t));if(rz>=(pass.minCut||0))z=Math.max(z,rz);}continue;}if(pass.bb===undefined){let a0=1e9,b0=1e9,a1=-1e9,b1=-1e9;for(const q of pass.points){if(q[0]<a0)a0=q[0];if(q[0]>a1)a1=q[0];if(q[1]<b0)b0=q[1];if(q[1]>b1)b1=q[1];}const pd=pass.width/2+1;pass.bb=[a0-pd,b0-pd,a1+pd,b1+pd];}if(x<pass.bb[0]||x>pass.bb[2]||y<pass.bb[1]||y>pass.bb[3])continue;const dist=real3DPathDistance(x,y,pass.index),normalized=dist/(pass.width/2);if(normalized<1){const rz=cutterReliefDepth(pass.shape,normalized,pass.depth,pass.width,pass.formHeight);z=Math.max(z,rz);if(pass.uc===undefined){const ut=formTool(pass.shape);pass.uc=ut&&ut.undercut?ut:null;}if(pass.uc){const ce=pass.depth-formUpper(pass.uc,normalized)*pass.width/2;if(ce>.05&&rz>ce+.05){const sidx=j*(nx+1)+i;if(!(slabC[sidx]>0)||ce<slabC[sidx])slabC[sidx]=ce;if(rz>slabF[sidx])slabF[sidx]=rz;}}}}let pkz=0;for(const pocket of pocketRegions){if(pocket.bb&&(x<pocket.bb.x0||x>pocket.bb.x1||y<pocket.bb.y0||y>pocket.bb.y1))continue;try{if(pocket.path.isPointInFill(new DOMPoint(x,y))){z=Math.max(z,pocket.depth);pkz=Math.max(pkz,pocket.depth);}}catch(e){}}{const sidx=j*(nx+1)+i;if(slabC[sidx]>0&&pkz>=slabF[sidx]-.05)slabC[sidx]=0;}if(tex){const td=tex.at(x,y);if(td>z)z=td;}if(olPath){try{if(!olPath.isPointInFill(new DOMPoint(x,y)))z=thick;}catch(e){}}heights[j*(nx+1)+i]=Math.min(thick,z);}}pocketSvg.remove();
+    if(win&&win.heightsOnly)return{heights,nx,ny,w,h,thick,passes:passes.length};
     const maxDim=Math.max(w,h),zScale=1.35/maxDim,positions=[],normals=[],indices=[];
     const H=(i,j)=>heights[j*(nx+1)+i];
     const slabNear=(i,j)=>slabC[j*(nx+1)+i]>0;
@@ -13013,6 +13148,45 @@ html.demo .demo-off{opacity:.45;cursor:not-allowed}
       return{files,notes,name};
     }
   }
+  // ===== Карта высот (16-бит PNG): рельеф обработки в высоком разрешении; белый = верх заготовки, чёрный = насквозь =====
+  function pngChunk(type,data){const t=new TextEncoder().encode(type),out=new Uint8Array(12+data.length),dv=new DataView(out.buffer);dv.setUint32(0,data.length);out.set(t,4);out.set(data,8);const body=new Uint8Array(4+data.length);body.set(t,0);body.set(data,4);dv.setUint32(8+data.length,crc32(body));return out;}
+  async function zlibCompress(raw){
+    if(typeof CompressionStream==='function'){try{const cs=new CompressionStream('deflate'),w=cs.writable.getWriter();w.write(raw);w.close();return new Uint8Array(await new Response(cs.readable).arrayBuffer());}catch(e){}}
+    // запасной вариант: несжатые блоки deflate
+    const blocks=Math.ceil(raw.length/65535)||1,out=new Uint8Array(2+raw.length+blocks*5+4);out[0]=0x78;out[1]=0x01;let o=2,a=1,b=0;
+    for(let i=0;i<blocks;i++){const st=i*65535,len=Math.min(65535,raw.length-st);out[o++]=i===blocks-1?1:0;out[o++]=len&255;out[o++]=len>>8;out[o++]=(~len)&255;out[o++]=((~len)>>8)&255;out.set(raw.subarray(st,st+len),o);o+=len;}
+    for(let i=0;i<raw.length;i++){a=(a+raw[i])%65521;b=(b+a)%65521;}
+    const ad=((b<<16)|a)>>>0;out[o++]=ad>>>24;out[o++]=(ad>>>16)&255;out[o++]=(ad>>>8)&255;out[o++]=ad&255;return out.subarray(0,o);
+  }
+  async function encodePng16(width,height,gray,pxPerMeter){
+    const row=1+width*2,raw=new Uint8Array(row*height);
+    for(let y=0;y<height;y++){let o=y*row;raw[o++]=0;const base=y*width;for(let x=0;x<width;x++){const v=gray[base+x];raw[o++]=v>>8;raw[o++]=v&255;}}
+    const ihdr=new Uint8Array(13),dv=new DataView(ihdr.buffer);dv.setUint32(0,width);dv.setUint32(4,height);ihdr[8]=16;ihdr[9]=0;
+    const phys=new Uint8Array(9),pv=new DataView(phys.buffer);pv.setUint32(0,pxPerMeter);pv.setUint32(4,pxPerMeter);phys[8]=1;
+    const parts=[new Uint8Array([137,80,78,71,13,10,26,10]),pngChunk('IHDR',ihdr),pngChunk('pHYs',phys),pngChunk('IDAT',await zlibCompress(raw)),pngChunk('IEND',new Uint8Array(0))];
+    const total=parts.reduce((s,p)=>s+p.length,0),out=new Uint8Array(total);let o=0;parts.forEach(p=>{out.set(p,o);o+=p.length;});return out;
+  }
+  async function exportHeightmap(){
+    const st=$('footerStatus');
+    try{
+      if(state.objectType==='profile'&&state.kind==='tsulaga')throw new Error('Для цулаги карта высот не строится.');
+      const w=Math.max(1,Number(state.width)||596),h=Math.max(1,Number(state.height)||716),thick=Math.max(.1,Number(state.thickness)||18);
+      let step=Number($('hmStep').value)||.25,note='';
+      const LIM=36e6;while((w/step+1)*(h/step+1)>LIM){step=Math.round(step*1.25*1000)/1000;note=` Шаг увеличен до ${step} мм: картинка иначе слишком большая.`;}
+      const nx=Math.max(2,Math.round(w/step)),ny=Math.max(2,Math.round(h/step));
+      st.textContent=`Строю карту высот ${nx+1}×${ny+1} пикселей, подождите…`;
+      await new Promise(r=>setTimeout(r,60));
+      const t0=Date.now(),res=real3DBuild({x0:0,y0:0,x1:w,y1:h,nx,ny,heightsOnly:true});
+      const W1=nx+1,H1=ny+1,gray=new Uint16Array(W1*H1);
+      for(let k=0;k<gray.length;k++){const d=Math.max(0,Math.min(thick,res.heights[k]));gray[k]=Math.round(65535*(1-d/thick));}
+      st.textContent='Сжимаю PNG…';await new Promise(r=>setTimeout(r,30));
+      const pitchX=w/nx,png=await encodePng16(W1,H1,gray,Math.round(1000/pitchX));
+      const name=(state.name||'fasadlab').replace(/[^\wа-яА-ЯёЁ.-]+/g,'_')+'_heightmap';
+      const txt=`ФасадЛаб — карта высот\r\nРазмер заготовки: ${w} × ${h} мм, толщина ${thick} мм\r\nКартинка: ${W1} × ${H1} px, 16 бит, серый; шаг ${pitchX.toFixed(4)} мм/px\r\nБелый (65535) = верх заготовки, чёрный (0) = глубина ${thick} мм (насквозь).\r\nВ АртКАМ: импорт картинки как рельефа, размер ${w} × ${h} мм, высота (Z) ${thick} мм, \"белое — верх\".\r\n`;
+      await download(`${name}.zip`,makeZip([{name:`${name}.png`,data:png},{name:`${name}.txt`,data:new TextEncoder().encode(txt)}]),'application/zip');
+      st.textContent=`Карта высот сохранена: ${W1}×${H1} px, ${pitchX.toFixed(3)} мм/px, ${(png.length/1048576).toFixed(1)} МБ, ${((Date.now()-t0)/1000).toFixed(1)} с.${note}`;
+    }catch(error){st.textContent=`Карта высот не удалась: ${error.message}`;alert(`Карта высот не удалась: ${error.message}`);}
+  }
   function export3DArchive() {
     try{
       const {files,notes,name}=build3DFiles(['obj','stl','glb']);
@@ -13020,20 +13194,125 @@ html.demo .demo-off{opacity:.45;cursor:not-allowed}
       $('footerStatus').textContent=`3D-архив сохранён (OBJ, STL, GLB): ${notes}. Детализация как в окне 3D (${real3DHQ?'высокая':'быстро'}).`;
     }catch(error){$('footerStatus').textContent=`3D-экспорт не удался: ${error.message}`;alert(`3D-экспорт не удался: ${error.message}`);}
   }
+  // --- панель «Текстура» (несколько слоёв: общая глубина = самый глубокий из слоёв в каждой точке) ---
+  let txSel=0;
+  function cutterLabelOf(v){const m=new RegExp('<option value="'+String(v).replace(/[^\w:]/g,'')+'">([^<]*)</option>').exec(additionalCutterOptions());return m?m[1]:String(v);}
+  function textureEnsure(){if(!state.textures||!state.textures.length){const old=textureLayers();state.textures=old.length?old:[sanitizeTexture({})];delete state.texture;}if(txSel>=state.textures.length)txSel=state.textures.length-1;if(txSel<0)txSel=0;return state.textures;}
+  function textureUiSync(){
+    if(!$('txOn'))return;const arr=textureEnsure(),t=sanitizeTexture(arr[txSel]);
+    const shapeSel=$('txShape');if(!shapeSel.options.length)shapeSel.innerHTML=Object.entries(TEXTURE_SHAPES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+    const sig=JSON.stringify(state.contours.map(c=>[c.id,c.name]));const areaSel=$('txArea');
+    if(areaSel.dataset.sig!==sig){areaSel.dataset.sig=sig;areaSel.innerHTML='<option value="all">Вся поверхность</option>'+state.contours.filter(c=>!c.partBox).map(c=>`<option value="${c.id}">Внутри: ${esc(c.name||('Вектор '+c.id))}</option>`).join('');}
+    $('txLayer').innerHTML=arr.map((l,i)=>`<option value="${i}">Слой ${i+1}: ${esc(l.cutter?cutterLabelOf(l.cutter):(TEXTURE_SHAPES[l.shape]||''))} ${l.on?'':'(выкл.)'}</option>`).join('');$('txLayer').value=String(txSel);
+    {const cs=$('txCutter');if(!cs.dataset.ok||cs.dataset.n!==String(customCutters.length)){cs.dataset.ok='1';cs.dataset.n=String(customCutters.length);cs.innerHTML='<option value="">— выбрать форму вручную —</option>'+additionalCutterOptions();}cs.value=t.cutter||'';if(cs.value!==(t.cutter||''))cs.value='';}
+    $('txBody').classList.toggle('hidden',false);$('txOn').checked=t.on;
+    areaSel.value=String(t.area);shapeSel.value=t.shape;$('txMode').value=t.mode;
+    [['txSize','size'],['txDepth','depth'],['txHoriz','horiz'],['txTip','tip'],['txTrunc','trunc'],['txBar','bar'],['txXr','xr'],['txYr','yr'],['txShift','shift'],['txBlend','blend']].forEach(([id,k])=>{if(document.activeElement!==$(id))$(id).value=String(t[k]).replace('.',',');});
+    const byC=!!t.cutter;$('txShapeF').style.display=byC?'none':'';$('txSizeLbl').textContent=byC?'Диаметр фрезы, мм':'Размер, мм';
+    const sh=byC?'cutter':t.shape;$('txHorizF').style.display=sh==='ellipse'?'':'none';$('txTipF').style.display=(sh==='cone'||sh==='pyramid')?'':'none';$('txTruncF').style.display=(sh==='cone'||sh==='pyramid')?'':'none';$('txBarF').style.display=sh==='weave'?'':'none';
+  }
+  function textureUiRead(){
+    const arr=textureEnsure(),g=id=>Number(String($(id).value).replace(',','.'));
+    arr[txSel]=sanitizeTexture({cutter:$('txCutter').value,on:$('txOn').checked,area:$('txArea').value==='all'?'all':Number($('txArea').value),shape:$('txShape').value,mode:$('txMode').value,size:g('txSize'),depth:g('txDepth'),horiz:g('txHoriz'),tip:g('txTip'),trunc:g('txTrunc'),bar:g('txBar'),xr:g('txXr'),yr:g('txYr'),shift:g('txShift'),blend:g('txBlend')});
+    try{persistActiveDesign();}catch(e){}
+  }
+  $('textureToolBtn').addEventListener('click',()=>{$('texturePanel').classList.toggle('hidden');textureUiSync();});
+  $('textureClose').addEventListener('click',()=>$('texturePanel').classList.add('hidden'));
+  ['txOn','txArea','txShape','txMode','txSize','txDepth','txHoriz','txTip','txTrunc','txBar','txXr','txYr','txShift','txBlend'].forEach(id=>$(id).addEventListener('change',()=>{textureUiRead();textureUiSync();}));
+  $('txCutter').addEventListener('change',()=>{
+    const v=$('txCutter').value,m=/^custom:(\d+)$/.exec(v),tool=m?customCutters.find(c=>c.id===Number(m[1])):null;
+    if(tool&&Number(tool.width)>0)$('txSize').value=String(tool.width).replace('.',',');
+    else if(v==='v90'&&!(Number($('txSize').value.replace(',','.'))>0))$('txSize').value='6';
+    textureUiRead();textureUiSync();
+  });
+  $('txLayer').addEventListener('change',()=>{txSel=Number($('txLayer').value)||0;textureUiSync();});
+  $('txAdd').addEventListener('click',()=>{const arr=textureEnsure();if(arr.length>=8)return;const prev=arr[txSel]||{};arr.push(sanitizeTexture({...prev,on:true,shape:prev.shape==='sphere'?'cone':'sphere'}));txSel=arr.length-1;try{persistActiveDesign();}catch(e){}textureUiSync();});
+  $('txDel').addEventListener('click',()=>{const arr=textureEnsure();if(arr.length<=1){arr[0]=sanitizeTexture({on:false});}else arr.splice(txSel,1);txSel=Math.max(0,txSel-1);try{persistActiveDesign();}catch(e){}textureUiSync();});
   $('export3dZip').addEventListener('click',export3DArchive);
+  $('exportHeightmap').addEventListener('click',exportHeightmap);
   function real3DInitGL(){
-    const canvas=$('real3DCanvas'),gl=canvas.getContext('webgl',{antialias:true,alpha:false})||canvas.getContext('experimental-webgl');if(!gl)throw new Error('WebGL недоступен в этом режиме приложения.');if(!gl.getExtension('OES_element_index_uint'))throw new Error('Видеодрайвер не поддерживает 32-битные индексы 3D-сетки.');
-    const vs=`attribute vec3 aPosition;attribute vec3 aNormal;uniform float uYaw;uniform float uPitch;uniform float uZoom;uniform float uAspect;uniform vec2 uPan;varying vec3 vNormal;varying float vDepth;varying float vCut;void main(){float cy=cos(uYaw),sy=sin(uYaw),cp=cos(uPitch),sp=sin(uPitch);vec3 p=vec3(cy*aPosition.x+sy*aPosition.y,-sy*sp*aPosition.x+cy*sp*aPosition.y+cp*aPosition.z,-sy*cp*aPosition.x+cy*cp*aPosition.y-sp*aPosition.z);vec3 n=vec3(cy*aNormal.x+sy*aNormal.y,-sy*sp*aNormal.x+cy*sp*aNormal.y+cp*aNormal.z,-sy*cp*aNormal.x+cy*cp*aNormal.y-sp*aNormal.z);gl_Position=vec4((p.x*uZoom+uPan.x)/uAspect,p.y*uZoom+uPan.y, (p.z+1.4)/3.0, 1.0);vNormal=normalize(n);vDepth=p.z;vCut=max(0.0,-aPosition.z);}`;
-    const fs=`precision mediump float;uniform float uMono;varying vec3 vNormal;varying float vDepth;varying float vCut;void main(){vec3 n=normalize(vNormal);vec3 light=normalize(vec3(-.45,.7,1.0));float diffuse=max(dot(n,light),0.0);float shade=.62+.38*diffuse;float d=clamp(vCut*30.0,0.0,1.0);vec3 shallow=vec3(.20,.78,.82);vec3 mid=vec3(.98,.76,.20);vec3 deep=vec3(.91,.24,.16);vec3 col=mix(shallow,mid,smoothstep(.03,.48,d));col=mix(col,deep,smoothstep(.48,1.0,d));if(vCut<.002)col=vec3(.78,.82,.86);if(n.z<.15)col*=.72;col*=shade;if(uMono>.5){float dd=clamp(vCut*30.0,0.0,1.0);float d2=max(dot(n,normalize(vec3(-.55,.6,-.75))),0.0);float sh=.2+.8*d2;vec3 base=vec3(.88,.86,.82)*(1.0-.3*dd);col=base*sh;}gl_FragColor=vec4(col,1.0);}`;
+    const canvas=$('real3DCanvas'),gl=canvas.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:true})||canvas.getContext('experimental-webgl');if(!gl)throw new Error('WebGL недоступен в этом режиме приложения.');if(!gl.getExtension('OES_element_index_uint'))throw new Error('Видеодрайвер не поддерживает 32-битные индексы 3D-сетки.');
+    const vs=`attribute vec3 aPosition;attribute vec3 aNormal;uniform float uYaw;uniform float uPitch;uniform float uZoom;uniform float uAspect;uniform vec2 uPan;varying vec3 vNormal;varying vec3 vObjN;varying vec3 vObjP;varying float vDepth;varying float vCut;void main(){vObjN=aNormal;vObjP=aPosition;float cy=cos(uYaw),sy=sin(uYaw),cp=cos(uPitch),sp=sin(uPitch);vec3 p=vec3(cy*aPosition.x+sy*aPosition.y,-sy*sp*aPosition.x+cy*sp*aPosition.y+cp*aPosition.z,-sy*cp*aPosition.x+cy*cp*aPosition.y-sp*aPosition.z);vec3 n=vec3(cy*aNormal.x+sy*aNormal.y,-sy*sp*aNormal.x+cy*sp*aNormal.y+cp*aNormal.z,-sy*cp*aNormal.x+cy*cp*aNormal.y-sp*aNormal.z);gl_Position=vec4((p.x*uZoom+uPan.x)/uAspect,p.y*uZoom+uPan.y, (p.z+1.4)/3.0, 1.0);vNormal=normalize(n);vDepth=p.z;vCut=max(0.0,-aPosition.z);}`;
+    const fs=`#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform vec2 uGrain;varying vec3 vObjP;float hsh(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}float vnz(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(hsh(i),hsh(i+vec3(1.,0.,0.)),f.x),mix(hsh(i+vec3(0.,1.,0.)),hsh(i+vec3(1.,1.,0.)),f.x),f.y),mix(mix(hsh(i+vec3(0.,0.,1.)),hsh(i+vec3(1.,0.,1.)),f.x),mix(hsh(i+vec3(0.,1.,1.)),hsh(i+vec3(1.,1.,1.)),f.x),f.y),f.z);}uniform float uMono;uniform float uPaint;uniform vec3 uBase;uniform vec3 uFin;uniform vec3 uVObj;varying vec3 vObjN;varying vec3 vNormal;varying float vDepth;varying float vCut;vec3 studio(vec3 r){vec3 c=mix(vec3(.30,.31,.33),vec3(.92,.93,.95),smoothstep(-.35,.95,r.y));float b1=smoothstep(.90,.97,dot(r,normalize(vec3(-.45,.65,.62))));float b2=smoothstep(.93,.985,dot(r,normalize(vec3(.75,.25,.6))))*.7;float strip=smoothstep(.55,.62,r.y)*smoothstep(.95,.7,r.y)*smoothstep(.0,.6,r.z)*.25;return c+vec3(1.25)*b1+vec3(.9)*b2+vec3(strip);}void main(){vec3 n=normalize(vNormal);if(uPaint>.5){vec3 v=vec3(0.,0.,1.);vec3 pg=vObjP*uGrain.y;vec3 dn=vec3(vnz(pg),vnz(pg+vec3(19.1,7.3,3.7)),vnz(pg+vec3(5.2,31.7,11.3)))-.5;n=normalize(n+uGrain.x*dn*2.);vec3 l1=normalize(vec3(-.45,.7,1.0));vec3 l2=normalize(vec3(.75,.2,.55));float d1=max(dot(n,l1),0.),d2=max(dot(n,l2),0.);vec3 diff=uBase*(.36+.64*d1+.22*d2)*(1.0+uGrain.x*.35*dn.x);float cav=clamp(vCut*30.0,0.0,1.0);diff*=1.0-.30*cav;vec3 hv=normalize(l1+v);float sp=pow(max(dot(n,hv),0.),uFin.y)*uFin.x;float fr=pow(1.0-max(dot(n,v),0.),3.0);vec3 no=normalize(normalize(vObjN)+uGrain.x*dn*2.);vec3 rr=reflect(-normalize(uVObj),no);vec3 env=studio(vec3(rr.x,-rr.z,rr.y));vec3 colp=diff+vec3(sp)+env*uFin.z*(.25+.75*fr);colp=colp/(1.0+.18*colp);gl_FragColor=vec4(pow(colp,vec3(.95)),1.0);return;}vec3 light=normalize(vec3(-.45,.7,1.0));float diffuse=max(dot(n,light),0.0);float shade=.62+.38*diffuse;float d=clamp(vCut*30.0,0.0,1.0);vec3 shallow=vec3(.20,.78,.82);vec3 mid=vec3(.98,.76,.20);vec3 deep=vec3(.91,.24,.16);vec3 col=mix(shallow,mid,smoothstep(.03,.48,d));col=mix(col,deep,smoothstep(.48,1.0,d));if(vCut<.002)col=vec3(.78,.82,.86);if(n.z<.15)col*=.72;col*=shade;if(uMono>.5){float dd=clamp(vCut*30.0,0.0,1.0);float d2=max(dot(n,normalize(vec3(-.55,.6,-.75))),0.0);float sh=.2+.8*d2;vec3 base=vec3(.88,.86,.82)*(1.0-.3*dd);col=base*sh;}gl_FragColor=vec4(col,1.0);}`;
     function compile(type,source){const sh=gl.createShader(type);gl.shaderSource(sh,source);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(sh));return sh;}
     const program=gl.createProgram();gl.attachShader(program,compile(gl.VERTEX_SHADER,vs));gl.attachShader(program,compile(gl.FRAGMENT_SHADER,fs));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(program));gl.useProgram(program);
-    real3DGL={gl,canvas,program,attrs:{p:gl.getAttribLocation(program,'aPosition'),n:gl.getAttribLocation(program,'aNormal')},uniforms:{yaw:gl.getUniformLocation(program,'uYaw'),pitch:gl.getUniformLocation(program,'uPitch'),zoom:gl.getUniformLocation(program,'uZoom'),aspect:gl.getUniformLocation(program,'uAspect'),pan:gl.getUniformLocation(program,'uPan'),mono:gl.getUniformLocation(program,'uMono')}};
+    real3DGL={gl,canvas,program,attrs:{p:gl.getAttribLocation(program,'aPosition'),n:gl.getAttribLocation(program,'aNormal')},uniforms:{yaw:gl.getUniformLocation(program,'uYaw'),pitch:gl.getUniformLocation(program,'uPitch'),zoom:gl.getUniformLocation(program,'uZoom'),aspect:gl.getUniformLocation(program,'uAspect'),pan:gl.getUniformLocation(program,'uPan'),mono:gl.getUniformLocation(program,'uMono'),paint:gl.getUniformLocation(program,'uPaint'),base:gl.getUniformLocation(program,'uBase'),fin:gl.getUniformLocation(program,'uFin'),vobj:gl.getUniformLocation(program,'uVObj'),grain:gl.getUniformLocation(program,'uGrain')}};
   }
-  function real3DDraw(){if(!real3DGL||!real3DModel)return;const {gl,canvas,program,attrs,uniforms}=real3DGL,dpr=Math.min(window.devicePixelRatio||1,2),width=Math.max(1,Math.floor(canvas.clientWidth*dpr)),height=Math.max(1,Math.floor(canvas.clientHeight*dpr));if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}gl.viewport(0,0,width,height);gl.enable(gl.DEPTH_TEST);gl.clearColor(.95,.93,.88,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(program);gl.uniform1f(uniforms.yaw,real3DYaw);gl.uniform1f(uniforms.pitch,real3DPitch);gl.uniform1f(uniforms.zoom,real3DZoom);gl.uniform1f(uniforms.aspect,width/height);gl.uniform2f(uniforms.pan,real3DPanX,real3DPanY);gl.uniform1f(uniforms.mono,document.body.classList.contains('mono3d')?1:0);
+  // ===== 3D: стиль просмотра, покраска, лак, фактура, фон; палитры RAL Classic и NCS =====
+  const REAL3D_FINISH={primer:[.03,6,0],matte:[.08,10,.02],satin:[.3,28,.1],gloss:[.8,90,.28],mirror:[1.1,220,.5]};
+  const REAL3D_GRAIN={none:[0,0],fine:[.10,2.4],coarse:[.22,1.0]}; // амплитуда наклона нормали, зёрен на мм
+  const REAL3D_COLORS=[['Слоновая кость','#e9dfc6'],['Белый','#f2f0ea'],['Серый','#9aa0a6'],['Графит','#3a3f45'],['Чёрный','#1b1b1d'],['Бежевый','#cdb593'],['Дуб','#b98d5a'],['Орех','#6b4a32'],['Синий','#2f5d8a'],['Зелёный','#3d6b4f'],['Бордо','#7a2a33'],['Красный','#b03a2e']];
+  const REAL3D_BG={studio:'linear-gradient(#f8f6ef,#e8e3d9)',white:'#ffffff',grey:'linear-gradient(#d6d9dd,#8e949c)',dark:'radial-gradient(ellipse at 50% 30%,#555b64,#121417)',room:'linear-gradient(#ddd6c8 0,#d3ccbd 56%,#9f8566 56.2%,#7b6248 100%)'};
+  // RAL Classic: код|HEX|название (213 цветов)
+  const RAL_DATA='1000|CCC58F|Green beige;1001|D1BC8A|Beige;1002|D2B773|Sand yellow;1003|F7BA0B|Signal yellow;1004|E2B007|Golden yellow;1005|C89F04|Honey yellow;1006|E1A100|Maize yellow;1007|E79C00|Daffodil yellow;1011|AF8A54|Brown beige;1012|D9C022|Lemon yellow;1013|E9E5CE|Oyster white;1014|DFCEA1|Ivory;1015|EADEBD|Light ivory;1016|EAF044|Sulfur yellow;1017|F4B752|Saffron yellow;1018|F3E03B|Zinc yellow;1019|A4957D|Grey beige;1020|9A9464|Olive yellow;1021|EEC900|Rape yellow;1023|F0CA00|Traffic yellow;1024|B89C50|Ochre yellow;1026|F5FF00|Luminous yellow;1027|A38C15|Curry;1028|FFAB00|Melon yellow;1032|DDB20F|Broom yellow;1033|FAAB21|Dahlia yellow;1034|EDAB56|Pastel yellow;1035|A29985|Pearl beige;1036|927549|Pearl gold;1037|EEA205|Sun yellow;2000|DD7907|Yellow orange;2001|BE4E20|Red orange;2002|C63927|Vermillion;2003|FA842B|Pastel orange;2004|E75B12|Pure orange;2005|FF2300|Luminous orange;2007|FFA421|Luminous bright orange;2008|F3752C|Bright red orange;2009|E15501|Traffic orange;2010|D4652F|Signal orange;2011|EC7C25|Deep orange;2012|DB6A50|Salmon orange;2013|954527|Pearl orange;3000|AB2524|Flame red;3001|A02128|Signal red;3002|A1232B|Carmine red;3003|8D1D2C|Ruby red;3004|701F29|Purple red;3005|5E2028|Wine red;3007|402225|Black red;3009|703731|Oxide red;3011|7E292C|Brown red;3012|CB8D73|Beige red;3013|9C322E|Tomato red;3014|D47479|Antique pink;3015|E1A6AD|Light pink;3016|AC4034|Coral red;3017|D3545F|Rose;3018|D14152|Strawberry red;3020|C1121C|Traffic red;3022|D56D56|Salmon pink;3024|F70000|Luminous red;3026|FF0000|Luminous bright red;3027|B42041|Raspberry red;3028|E72512|Pure red;3031|AC323B|Orient red;3032|711521|Pearl ruby red;3033|B24C43|Pearl pink;4001|8A5A83|Red lilac;4002|933D50|Red violet;4003|D15B8F|Heather violet;4004|691639|Claret violet;4005|83639D|Blue lilac;4006|992572|Traffic purple;4007|4A203B|Purple violet;4008|904684|Signal violet;4009|A38995|Pastel violet;4010|C63678|Telemagenta;4011|8773A1|Pearl violet;4012|6B6880|Pearl blackberry;5000|384C70|Violet blue;5001|1F4764|Green blue;5002|2B2C7C|Ultramarine blue;5003|2A3756|Sapphire blue;5004|1D1F2A|Black blue;5005|154889|Signal blue;5007|41678D|Brilliant blue;5008|313C48|Grey blue;5009|2E5978|Azure blue;5010|13447C|Gentian blue;5011|232C3F|Steel blue;5012|3481B8|Light blue;5013|232D53|Cobalt blue;5014|6C7C98|Pigeon blue;5015|2874B2|Sky blue;5017|0E518D|Traffic blue;5018|21888F|Turquoise blue;5019|1A5784|Capri blue;5020|0B4151|Ocean blue;5021|07737A|Water blue;5022|2F2A5A|Night blue;5023|4D668E|Distant blue;5024|6A93B0|Pastel blue;5025|296478|Pearl gentian blue;5026|102C54|Pearl night blue;6000|327662|Patina green;6001|28713E|Emerald green;6002|276235|Leaf green;6003|4B573E|Olive green;6004|0E4243|Blue green;6005|0F4336|Moss green;6006|40433B|Grey olive;6007|283424|Bottle green;6008|35382E|Brown green;6009|26392F|Fir green;6010|3E753B|Grass green;6011|68825B|Reseda green;6012|31403D|Black green;6013|797C5A|Reed green;6014|444337|Yellow olive;6015|3D403A|Black olive;6016|026A52|Turquoise green;6017|468641|May green;6018|48A43F|Yellow green;6019|B7D9B1|Pastel green;6020|354733|Chrome green;6021|86A47C|Pale green;6022|3E3C32|Brown olive;6024|008754|Traffic green;6025|53753C|Fern green;6026|005D52|Opal green;6027|81C0BB|Light green;6028|2D5546|Pine green;6029|007243|Mint green;6032|0F8558|Signal green;6033|478A84|Mint turquoise;6034|7FB0B2|Pastel turquoise;6035|1B542C|Pearl green;6036|005D4C|Pearl opal green;6037|25E712|Pure green;6038|00F700|Luminous green;7000|7E8B92|Squirrel grey;7001|8F999F|Silver grey;7002|817F68|Olive grey;7003|7A7B6D|Moss grey;7004|9EA0A1|Signal grey;7005|6B716F|Mouse grey;7006|756F61|Beige grey;7008|746643|Khaki grey;7009|5B6259|Green grey;7010|575D57|Tarpaulin grey;7011|555D61|Iron grey;7012|596163|Basalt grey;7013|555548|Brown grey;7015|51565C|Slate grey;7016|373F43|Anthracite grey;7021|2E3234|Black grey;7022|4B4D46|Umbra grey;7023|818479|Concrete grey;7024|474A50|Graphite grey;7026|374447|Granite grey;7030|939388|Stone grey;7031|5D6970|Blue grey;7032|B9B9A8|Pebble grey;7033|818979|Cement grey;7034|939176|Yellow grey;7035|CBD0CC|Light grey;7036|9A9697|Platinum grey;7037|7C7F7E|Dusty grey;7038|B4B8B0|Agate grey;7039|6B695F|Quartz grey;7040|9DA3A6|Window grey;7042|8F9695|Traffic grey A;7043|4E5451|Traffic grey B;7044|BDBDB2|Silk grey;7045|91969A|Telegrey 1;7046|82898E|Telegrey 2;7047|CFD0CF|Telegrey 4;7048|888175|Pearl mouse grey;8000|887142|Green brown;8001|9C6B30|Ochre brown;8002|7B5141|Signal brown;8003|80542F|Clay brown;8004|8F4E35|Copper brown;8007|6F4A2F|Fawn brown;8008|6F4F28|Olive brown;8011|5A3A29|Nut brown;8012|673831|Red brown;8014|49392D|Sepia brown;8015|633A34|Chestnut brown;8016|4C2F26|Mahogany brown;8017|44322D|Chocolate brown;8019|3F3A3A|Grey brown;8022|211F20|Black brown;8023|A65E2F|Orange brown;8024|79553C|Beige brown;8025|755C49|Pale brown;8028|4E3B31|Terra brown;8029|763C28|Pearl copper;9001|FDF4E3|Cream;9002|E7EBDA|Grey white;9003|F4F4F4|Signal white;9004|282828|Signal black;9005|0A0A0A|Jet black;9006|A5A5A5|White aluminium;9007|8F8F8F|Grey aluminium;9010|FFFFFF|Pure white;9011|1C1C1C|Graphite black;9016|F6F6F6|Traffic white;9017|1E1E1E|Traffic black;9018|D7D7D7|Papyrus white;9022|9C9C9C|Pearl light grey;9023|828282|Pearl dark grey';
+  let ralList=null;
+  const ralItems=()=>ralList||(ralList=RAL_DATA.split(';').map(r=>{const p=r.split('|');return{code:p[0],hex:'#'+p[1].toLowerCase(),name:p[2]};}));
+  // NCS: приближение по смешению белого, чёрного и насыщенного цвета оттенка (экранное, не по атласу)
+  function ncsToHex(code){
+    const m=/^(?:NCS\s*)?(?:S\s*)?(\d{2})(\d{2})\s*-\s*(N|[YRBG](?:\d{2}[YRBG])?)$/i.exec(String(code).trim().replace(/\s+/g,' '));
+    if(!m)return null;
+    const s=+m[1],c=+m[2],hue=m[3].toUpperCase();if(s+c>100)return null;
+    const U={Y:[255,211,0],R:[196,2,51],B:[0,135,189],G:[0,159,107]};
+    let C=[128,128,128];
+    if(hue!=='N'){const a=hue[0],hm=/^[YRBG](\d{2})([YRBG])$/.exec(hue);let t=0,b=a;if(hm){t=+hm[1]/100;b=hm[2];}C=U[a].map((v,i)=>v*(1-t)+U[b][i]*t);}
+    else if(c>0)return null;
+    const W=[248,248,246],K=[24,24,26],w=100-s-c;
+    const rgb=[0,1,2].map(i=>Math.max(0,Math.min(255,Math.round((w*W[i]+s*K[i]+c*C[i])/100))));
+    return'#'+rgb.map(v=>v.toString(16).padStart(2,'0')).join('');
+  }
+  const real3DPaintDefault={view:'depth',color:'#e9dfc6',finish:'satin',bg:'studio',grain:'fine',label:'Слоновая кость'};
+  let real3DPaint=(()=>{try{return{...real3DPaintDefault,...JSON.parse(localStorage.getItem('fasadlab-3dpaint')||'{}')};}catch(e){return{...real3DPaintDefault};}})();
+  function real3DPaintCfg(){return real3DPaint;}
+  function real3DPaintApply(){
+    const c=real3DPaint,cv=$('real3DCanvas');
+    {const bg=REAL3D_BG[c.bg]||REAL3D_BG.studio,ov=$('real3DOverlay');if(cv){cv.style.setProperty('--bg3d',bg);cv.style.background=bg;}if(ov)ov.style.background=bg;try{if(typeof real3DDraw==='function'&&real3DGL)real3DDraw();}catch(e){}}
+    document.body.classList.toggle('mono3d',c.view==='mono');
+    const mark=(id,val)=>{const el=$(id);if(el)el.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===val));};
+    mark('r3View',c.view);mark('r3Bg',c.bg);mark('r3Finish',c.finish);mark('r3Grain',c.grain);
+    if($('r3PaintGrp')){$('r3PaintGrp').style.display=c.view==='paint'?'flex':'none';if(c.view!=='paint')$('r3Pal').style.display='none';$('r3ColorPick').value=c.color;$('r3ColName').textContent=c.label||c.color;$('r3Sw').querySelectorAll('i').forEach(i=>i.classList.toggle('on',i.dataset.c===c.color));}
+    try{localStorage.setItem('fasadlab-3dpaint',JSON.stringify(c));}catch(e){}
+    try{const st=$('real3DStatus');if(st&&real3DModel&&!real3DModel.prism&&/^(Цветовая карта|Свет и тень|Покраска)/.test(st.textContent))st.textContent=c.view==='paint'?'Покраска и лак — только для просмотра, траектории и файлы не меняются.':(c.view==='mono'?'Свет и тень: глубина видна по затемнению, цвет не используется.':'Цветовая карта глубины: голубой — мелко, жёлтый — средне, красный — глубоко.');}catch(e){}
+    try{real3DDraw();}catch(e){}
+  }
+  function real3DSetColor(hex,label){real3DPaint.color=hex;real3DPaint.label=label||hex;real3DPaintApply();}
+  function real3DRalFill(){
+    const q=($('r3RalQ').value||'').trim().toLowerCase().replace(/^ral\s*/,''),items=ralItems().filter(x=>!q||x.code.startsWith(q)||x.name.toLowerCase().includes(q)).slice(0,213);
+    $('r3RalList').innerHTML=items.map(x=>`<button type="button" class="r3-it" data-c="${x.hex}" data-l="RAL ${x.code}" title="RAL ${x.code} ${esc(x.name)}"><i style="background:${x.hex}"></i><span>RAL ${x.code}</span></button>`).join('')||'<span class="hint-small">Нет такого цвета</span>';
+  }
+  function real3DNcsApply(){
+    const v=$('r3NcsQ').value,hex=ncsToHex(v);
+    if(!hex){$('r3NcsInfo').textContent='Не разобрал код. Примеры: S 1500-N, S 0502-Y, S 2030-Y90R, S 4020-B10G.';return;}
+    const code='NCS S '+v.trim().replace(/^(NCS\s*)?S?\s*/i,'').toUpperCase().replace(/\s+/g,'');
+    real3DSetColor(hex,code);$('r3NcsInfo').textContent=`${code} → ${hex} (приближение для экрана).`;
+  }
+  function real3DBarInit(){
+    if(!$('r3View')||$('r3View').dataset.ok)return;$('r3View').dataset.ok='1';
+    try{if(!localStorage.getItem('fasadlab-3dpaint')&&document.body.classList.contains('mono3d'))real3DPaint.view='mono';}catch(e){}
+    $('r3Sw').innerHTML=REAL3D_COLORS.map(([n,h])=>`<i data-c="${h}" data-l="${n}" title="${n}" style="background:${h}"></i>`).join('');
+    const seg=(id,key)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;real3DPaint[key]=b.dataset.v;real3DPaintApply();});
+    seg('r3View','view');seg('r3Bg','bg');seg('r3Finish','finish');seg('r3Grain','grain');
+    $('r3Sw').addEventListener('click',e=>{const i=e.target.closest('i');if(i)real3DSetColor(i.dataset.c,i.dataset.l);});
+    $('r3ColorPick').addEventListener('input',()=>real3DSetColor($('r3ColorPick').value,'Свой цвет'));
+    $('r3PalBtn').addEventListener('click',()=>{const p=$('r3Pal');p.style.display=p.style.display==='none'?'flex':'none';if(p.style.display!=='none'){real3DRalFill();}});
+    $('r3PalTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('r3PalTabs').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('r3PalRal').style.display=b.dataset.t==='ral'?'':'none';$('r3PalNcs').style.display=b.dataset.t==='ncs'?'':'none';});
+    $('r3RalQ').addEventListener('input',real3DRalFill);
+    $('r3RalList').addEventListener('click',e=>{const b=e.target.closest('.r3-it');if(b)real3DSetColor(b.dataset.c,b.dataset.l);});
+    $('r3NcsGo').addEventListener('click',real3DNcsApply);$('r3NcsQ').addEventListener('keydown',e=>{if(e.key==='Enter')real3DNcsApply();});
+    const chips=['S 0500-N','S 1000-N','S 2000-N','S 4500-N','S 8500-N','S 0502-Y','S 1005-Y20R','S 2030-Y90R','S 3040-R90B','S 4020-B','S 3050-G','S 2060-Y'];
+    $('r3NcsChips').innerHTML=chips.map(c=>`<button type="button" class="r3-it" data-n="${c}"><i style="background:${ncsToHex(c)}"></i><span>${c}</span></button>`).join('');
+    $('r3NcsChips').addEventListener('click',e=>{const b=e.target.closest('.r3-it');if(b){$('r3NcsQ').value=b.dataset.n;real3DNcsApply();}});
+    real3DPaintApply();
+  }
+  function real3DDraw(){if(!real3DGL||!real3DModel)return;const {gl,canvas,program,attrs,uniforms}=real3DGL,dpr=Math.min(window.devicePixelRatio||1,2),width=Math.max(1,Math.floor(canvas.clientWidth*dpr)),height=Math.max(1,Math.floor(canvas.clientHeight*dpr));if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}gl.viewport(0,0,width,height);gl.enable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(program);gl.uniform1f(uniforms.yaw,real3DYaw);gl.uniform1f(uniforms.pitch,real3DPitch);gl.uniform1f(uniforms.zoom,real3DZoom);gl.uniform1f(uniforms.aspect,width/height);gl.uniform2f(uniforms.pan,real3DPanX,real3DPanY);gl.uniform1f(uniforms.mono,document.body.classList.contains('mono3d')?1:0);{const pc=real3DPaintCfg(),hx=pc.color,rgb=[1,3,5].map(k=>parseInt(hx.slice(k,k+2),16)/255),f=REAL3D_FINISH[pc.finish]||REAL3D_FINISH.satin;gl.uniform1f(uniforms.paint,pc.view==='paint'?1:0);gl.uniform3f(uniforms.base,rgb[0],rgb[1],rgb[2]);gl.uniform3f(uniforms.fin,f[0],f[1],f[2]);{const gr=REAL3D_GRAIN[pc.grain]||REAL3D_GRAIN.none,zs=1.35/Math.max(real3DModel.w||1,real3DModel.h||1);gl.uniform2f(uniforms.grain,gr[0],gr[1]/zs);}{const cy=Math.cos(real3DYaw),sy=Math.sin(real3DYaw),cp=Math.cos(real3DPitch),sp=Math.sin(real3DPitch);gl.uniform3f(uniforms.vobj,-sy*cp,cy*cp,-sp);}}
     const drawM=m=>{function attr(name,data,size){const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);gl.enableVertexAttribArray(name);gl.vertexAttribPointer(name,size,gl.FLOAT,false,0,0);return b;}if(!m.buffers){m.buffers=[attr(attrs.p,m.positions,3),attr(attrs.n,m.normals,3)];m.index=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.index);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,m.indices,gl.STATIC_DRAW);}else{gl.bindBuffer(gl.ARRAY_BUFFER,m.buffers[0]);gl.vertexAttribPointer(attrs.p,3,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ARRAY_BUFFER,m.buffers[1]);gl.vertexAttribPointer(attrs.n,3,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.index);}gl.drawElements(gl.TRIANGLES,m.indices.length,gl.UNSIGNED_INT,0);};
     drawM(real3DModel);if(real3DFull&&real3DFull.base===real3DModel){gl.clear(gl.DEPTH_BUFFER_BIT);drawM(real3DFull.mesh);}if(real3DPatch){gl.clear(gl.DEPTH_BUFFER_BIT);drawM(real3DPatch);}
   }
-  function openReal3D(){const overlay=$('real3DOverlay');overlay.classList.remove('hidden');try{$('real3DHandleBtn').classList.toggle('hidden',!(state.handle&&state.contours.some(c=>c.handle)));}catch(error){}$('real3DStatus').textContent='Расчёт поверхности и профилей фрез…';try{real3DModel=real3DBuild();if(!real3DGL)real3DInitGL();real3DYaw=-.58;real3DPitch=.56;real3DZoom=1.08;real3DPanX=0;real3DPanY=0;real3DPatch=null;real3DDraw();$('real3DInfo').textContent=`${real3DModel.w} × ${real3DModel.h} × ${real3DModel.thick} мм · ${real3DModel.prism?'сквозной вырез по контуру':`${real3DModel.passes} траекторий · сетка ${real3DModel.nx} × ${real3DModel.ny}`}${real3DModel.islands&&real3DModel.islands.length?` · ⚠ неснятых перемычек: ${real3DModel.islands.length} (около ${real3DModel.islands[0].x.toFixed(0)}, ${real3DModel.islands[0].y.toFixed(0)} мм)`:''}`;$('real3DStatus').textContent=real3DModel.prism?'Цулага вырезана насквозь по контуру: углы торцов и радиусы как на чертеже. Тяните — вращение.':(document.body.classList.contains('mono3d')?'Свет и тень: глубина видна по затемнению, цвет не используется.':'Цветовая карта глубины: голубой — мелко, жёлтый — средне, красный — глубоко.');if(real3DModel.islands&&real3DModel.islands.length)$('real3DStatus').textContent+=' Неснятая перемычка — не ошибка просмотра: два прохода круглой фрезой не добирают угол между собой и на станке она тоже останется. Уберёт «Выборка» между этими векторами или больший перекрывающий припуск.';}catch(e){$('real3DStatus').textContent='Ошибка построения: '+e.message;console.error(e);}}
+  function openReal3D(){const overlay=$('real3DOverlay');overlay.classList.remove('hidden');try{real3DBarInit();}catch(e){}try{$('real3DHandleBtn').classList.toggle('hidden',!(state.handle&&state.contours.some(c=>c.handle)));}catch(error){}$('real3DStatus').textContent='Расчёт поверхности и профилей фрез…';try{real3DModel=real3DBuild();if(!real3DGL)real3DInitGL();real3DYaw=-.58;real3DPitch=.56;real3DZoom=1.08;real3DPanX=0;real3DPanY=0;real3DPatch=null;real3DDraw();$('real3DInfo').textContent=`${real3DModel.w} × ${real3DModel.h} × ${real3DModel.thick} мм · ${real3DModel.prism?'сквозной вырез по контуру':`${real3DModel.passes} траекторий · сетка ${real3DModel.nx} × ${real3DModel.ny}`}${real3DModel.islands&&real3DModel.islands.length?` · ⚠ неснятых перемычек: ${real3DModel.islands.length} (около ${real3DModel.islands[0].x.toFixed(0)}, ${real3DModel.islands[0].y.toFixed(0)} мм)`:''}`;$('real3DStatus').textContent=real3DModel.prism?'Цулага вырезана насквозь по контуру: углы торцов и радиусы как на чертеже. Тяните — вращение.':(document.body.classList.contains('mono3d')?'Свет и тень: глубина видна по затемнению, цвет не используется.':'Цветовая карта глубины: голубой — мелко, жёлтый — средне, красный — глубоко.');if(real3DModel.islands&&real3DModel.islands.length)$('real3DStatus').textContent+=' Неснятая перемычка — не ошибка просмотра: два прохода круглой фрезой не добирают угол между собой и на станке она тоже останется. Уберёт «Выборка» между этими векторами или больший перекрывающий припуск.';}catch(e){$('real3DStatus').textContent='Ошибка построения: '+e.message;console.error(e);}}
   $('real3DHelp').addEventListener('click',()=>{const f=document.querySelector('.real3d-foot'),open=!f.classList.contains('help-open');f.classList.toggle('help-open',open);$('real3DHelp').setAttribute('aria-expanded',String(open));});
   $('real3DReset').addEventListener('click',()=>{real3DYaw=-.58;real3DPitch=.56;real3DZoom=1.08;real3DPanX=0;real3DPanY=0;real3DPatch=null;real3DDraw();});
   // Управление 3D: тянуть — вращение; правая кнопка / Shift / кнопка «✥» / два пальца — двигать деталь; колесо и щипок — масштаб к курсору.
