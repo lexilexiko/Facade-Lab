@@ -1,4 +1,5 @@
 // name: МДФ голый (шлифованный)
+// avg: 0.55
 // Необработанная плита: плотная волокнистая масса коричнево-бежевого цвета, матовая.
 void material(vec3 P, vec3 N, float cav, inout vec3 baseC, inout vec3 nrm, inout vec3 fin){
   float f1 = vnz(vec3(P.x*2.2, P.y*2.2, P.z*2.2));

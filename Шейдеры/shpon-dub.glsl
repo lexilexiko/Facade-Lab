@@ -1,5 +1,8 @@
 // name: Шпон дуб (морилка)
 // color: #b98d5a
+// finish: satin
+// core: mdf
+// layer: 0.6
 // Годовые кольца и поры. Цвет детали — морилка, блеск — из «Отделки» (лак).
 void material(vec3 P, vec3 N, float cav, inout vec3 baseC, inout vec3 nrm, inout vec3 fin){
   float warp = fbm(vec3(P.x*0.03, P.y*0.004, P.z*0.03) + 3.1);

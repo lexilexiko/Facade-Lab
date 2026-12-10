@@ -1,4 +1,8 @@
 // name: Шпон вишня
+// finish: satin
+// core: mdf
+// layer: 0.6
+// avg: 0.5
 // Натуральный шпон. Блеск берётся из кнопки «Отделка» (матовый, шёлк, глянцевый лак…).
 void material(vec3 P, vec3 N, float cav, inout vec3 baseC, inout vec3 nrm, inout vec3 fin){
   float warp = fbm(vec3(P.x*0.02, P.y*0.003, P.z*0.02) + 9.0) * 2.4;
